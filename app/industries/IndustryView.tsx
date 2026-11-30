@@ -155,6 +155,12 @@ export default function IndustryView({ ind }: { ind: Industry }) {
             <section key={x.heading} style={{ marginBottom: 56 }}>
               <h2 style={h2}>{x.heading}</h2>
               {x.paras.map(p => <p key={p.slice(0, 24)} style={body}><RichText text={p} /></p>)}
+              {x.bullets && (
+                <ul style={{ margin: '0 0 14px', paddingLeft: 22 }}>
+                  {x.bullets.map(b => <li key={b.slice(0, 24)} style={{ ...body, marginBottom: 8 }}><RichText text={b} /></li>)}
+                </ul>
+              )}
+              {x.after?.map(p => <p key={p.slice(0, 24)} style={body}><RichText text={p} /></p>)}
             </section>
           ))}
 

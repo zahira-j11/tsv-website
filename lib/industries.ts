@@ -37,7 +37,7 @@ export type Industry = {
   /** Optional comparison table; the last row (us) is highlighted. Row cells start with the row label. */
   compare?: { heading: string; head: string[]; rows: string[][]; after?: string };
   /** Optional prose sections after the process section. */
-  extra?: { heading: string; paras: string[] }[];
+  extra?: { heading: string; paras: string[]; bullets?: string[]; after?: string[] }[];
   resultsHeading: string;
   results: { slug: string; client: string; body: string }[];
   quote?: { text: string; name: string; role: string };
@@ -107,9 +107,45 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Moments in the student calendar.', body: 'Results day, clearing, freshers and exam season are when students are searching and sharing most. [We plan around them](/blog/how-to-market-to-university-students).' },
       { title: 'Presenters students relate to.', body: 'People from our network who look and sound like your audience, so the content feels like it came from a peer, not a brand.' },
     ],
+    steps: {
+      heading: 'How a month of student content runs',
+      items: [
+        ['We pitch around the student year.', 'Concepts come ahead of the big moments, so you approve them before the day, not after.'],
+        ['We cast presenters students relate to.', 'People from our network of 300+ vetted UK creators who look and sound like your audience. For a recurring series we keep the same face.'],
+        ['We film where students are.', 'Usually outside universities or wherever students actually spend time, because a street full of tourists won’t give you student answers.'],
+        ['We edit in-house.', 'You approve every edit before it goes live.'],
+        ['We read the month and plan the next.', 'Shares, saves and comments tell us what to make more of.'],
+      ],
+    },
     processHeading: 'Built around the student year',
     processBody:
       'We plan each month around what students are going through, cast presenters your audience will relate to, and turn round content fast enough to catch the big moments. You approve every concept before we shoot and every edit before it goes live.',
+    extra: [
+      {
+        heading: 'The student year',
+        paras: [
+          'Students’ attention follows a calendar. The big moments are when they’re searching, posting and sharing most:',
+        ],
+        bullets: [
+          '**Results day and Clearing (August):** next year’s first-years are choosing, panicking and celebrating.',
+          '**Freshers (September and October):** a new city, new friends and a lot of first times.',
+          '**The start of each term:** the student loan lands, and “how do I make this last?” follows soon after.',
+          '**The house hunt:** many students start looking for next year’s house well before the summer.',
+          '**Exam season (May and June):** revision, stress and a lot of procrastinating.',
+        ],
+        after: ['A results-day video posted a week late is a video about last week.'],
+      },
+      {
+        heading: 'What to measure',
+        paras: ['Views tell you about reach. For student content, these tell you more:'],
+        bullets: [
+          '**Shares and saves:** whether students think it’s worth sending or keeping.',
+          '**Watched full video rate:** under 10% is a red flag, over 20% is a strong signal, and 30% or more is the sweet spot.',
+          '**Comments:** whether students are joining in, tagging friends and arguing about the answer.',
+          '**Downloads or sign-ups over a month, not per video:** organic content builds an audience over weeks, so judge it over weeks.',
+        ],
+      },
+    ],
     resultsHeading: 'Results from student brands',
     results: [
       { slug: 'uni-compare', client: 'Uni Compare', body: 'a UK university comparison platform. Street interviews and scripted skits about choosing a university passed 1 million views in the first 8 weeks, took average views per video from under 1,000 to 83,000, and contributed to a significant rise in app downloads.' },
@@ -121,11 +157,26 @@ export const INDUSTRIES: Industry[] = [
       role: 'Marketing Manager, Applicaa',
     },
     clientsLine: "Education and student brands we've worked with include Uni Compare, Applicaa, Blackbullion, TALAB and The Student Room.",
+    docsLinks: [
+      ['How to market to university students on TikTok', '/blog/how-to-market-to-university-students'],
+      ['Why shares beat views', '/blog/shares-beat-views'],
+      ['Street interviews', '/street-interviews'],
+      ['How a street interview shoot works', '/blog/how-a-street-interview-shoot-works'],
+      ['Social content without a founder on camera', '/blog/social-content-without-founder-on-camera'],
+      ['Uni Compare case study', '/case-studies/uni-compare'],
+      ['TALAB case study', '/case-studies/talab'],
+    ],
     faqs: [
       { q: 'What content works best for reaching students on TikTok?', a: 'Street interviews with students, useful lists and guides they want to share with friends, and content timed to moments like results day, clearing and freshers.' },
       { q: 'How do you make content students trust?', a: 'Students trust people more than brands, so we put relatable presenters on camera and talk about what students actually talk about, with the brand as the context rather than the message.' },
       { q: 'What results have you had with student brands?', a: 'Uni Compare passed 1 million views in its first 8 weeks, and TALAB went from launch with no audience to 6,000 users.' },
       { q: 'Can you work alongside our in-house marketing team?', a: 'Yes. We can run everything, or handle creators and production while your team leads strategy.' },
+      { q: 'What does a student marketing agency do?', a: 'It makes content that reaches students where they spend their time. We plan around the student year, cast presenters your audience relates to, film street interviews and useful guides, and edit for TikTok, Instagram and YouTube.' },
+      { q: 'When is the best time to market to students?', a: 'The biggest moments are results day and Clearing in August, freshers in September and October, and the start of each term when the student loan lands. Plan concepts ahead so they’re approved before the day.' },
+      { q: 'Why do list videos work so well with students?', a: 'The longer the list, the more students see their own university in it, and the more they tag their friends. For an edtech client, turning a “top 3 universities” video into a “top 40” took it from about 6,000 views to 10 million.' },
+      { q: 'Do you need famous creators to reach students?', a: 'No. Students respond to people who look like them. We cast presenters and creators from our network of 300+ vetted UK creators to match your audience.' },
+      { q: 'Do you work with universities?', a: 'No. We make content for brands that want to reach students, like apps, edtech platforms and student services, rather than for universities themselves.' },
+      { q: 'How much does student content cost?', a: 'It’s a monthly retainer, scoped to your goals, formats and how much content you need. The initial term is 3 months, then it rolls with 30 days’ notice. We don’t publish a per-video rate. You get a proposal after a discovery call.' },
     ],
     closing: 'Your student brand deserves more than 300 views.',
   },
