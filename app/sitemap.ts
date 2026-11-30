@@ -15,6 +15,7 @@ const INDUSTRIES_UPDATED = '2026-11-18';
 const INDUSTRY_UPDATED: Record<string, string> = {
   'paid-social-creative': '2026-11-26',
   'street-interviews': '2026-11-26',
+  education: '2026-11-30',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
