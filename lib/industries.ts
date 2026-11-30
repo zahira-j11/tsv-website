@@ -239,9 +239,35 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Street interviews.', href: '/street-interviews', body: 'Real people talking about the thing your app solves, which builds an audience around the topic, not just the product.' },
       { title: 'Paid creative in volume.', href: '/paid-social-creative', body: 'Paid Social Productions and Remote Creator UGC with at least two hook variations per piece, so your performance team always has something new to test.' },
     ],
+    steps: {
+      heading: 'How a winning video moves from organic to paid',
+      items: [
+        ['Pick on shares and watch time, not views.', 'A video people [share](/blog/shares-beat-views) is a stronger signal than one that got lucky in the feed.'],
+        ['Make variations.', 'We cut at least two hook variations per piece, so one concept becomes several tests.'],
+        ['Run it from your brand account.', 'Your team or your media agency runs the campaign and controls the spend. We make the creative.'],
+        ['Feed the results back.', 'What wins in paid tells us what to make more of in organic next month.'],
+      ],
+    },
     processHeading: 'Organic and paid working together',
     processBody:
       'Organic content builds the audience and tells you which messages land. Paid creative takes the winners and scales them. We run both, so what we learn on one side feeds the other. You approve every concept before we shoot and every edit before it goes live.',
+    extra: [
+      {
+        heading: 'Launching an app with no audience',
+        paras: [
+          'TALAB is a student concierge app that came to us right at the point of launch. With no existing audience and a brand new product, it needed content that could build awareness fast and turn that attention into app downloads.',
+          'We hit the streets from day one, with content built around the topics its audience genuinely cared about, not the app. [TALAB](/case-studies/talab) grew from a brand new app with no social presence to 6,000 users, with 1 million views in the first 5 weeks.',
+          'Start with the hard sell and nobody shares it, so nobody new sees it. Start with content people want, and by the time the brand steps forward there’s an audience listening.',
+        ],
+      },
+      {
+        heading: 'Settle usage rights first',
+        paras: [
+          'None of this works if the rights don’t allow it. Every video comes with perpetual usage rights, including paid use from your own brand account, so you can put ad spend behind any of it.',
+          'The exception is an ad that runs under the creator’s name or handle: a TikTok Spark Ad from the creator’s own post, whitelisting through the creator’s account, or a Meta partnership ad. Those need a separate written agreement and the creator’s authorisation, because the name and the account are theirs.',
+        ],
+      },
+    ],
     resultsHeading: 'Results from apps',
     results: [
       { slug: 'talab', client: 'TALAB', body: 'a student concierge app that came to us at launch with no audience. Organic short-form content drove most of its growth to 6,000 users, with 1 million views in the first 5 weeks.' },
@@ -254,11 +280,29 @@ export const INDUSTRIES: Industry[] = [
       role: 'Performance Marketing Manager, Plum',
     },
     clientsLine: "Apps we've worked with include Plum, TALAB, Uni Compare, Habito and Freetrade.",
+    docsLinks: [
+      ['Organic vs paid social', '/blog/organic-vs-paid-social'],
+      ['The 70/20/10 rule', '/blog/70-20-10-content-rule'],
+      ['Why shares beat views', '/blog/shares-beat-views'],
+      ['UGC ads that don’t look like ads', '/blog/ugc-ads-that-dont-look-like-ads'],
+      ['How often to refresh paid creative', '/blog/paid-social-creative-refresh'],
+      ['Usage rights', '/docs/ugc-usage-rights'],
+      ['Partnership ads', '/docs/partnership-ads'],
+      ['TALAB case study', '/case-studies/talab'],
+      ['Uni Compare case study', '/case-studies/uni-compare'],
+      ['Plum case study', '/case-studies/plum'],
+    ],
     faqs: [
       { q: 'Can short-form content drive app downloads?', a: 'Yes. TALAB grew from launch to 6,000 users with organic short-form content driving most of that growth, and Uni Compare saw a significant rise in app downloads.' },
       { q: 'Should we focus on organic or paid creative?', a: '[They work best together](/blog/organic-vs-paid-social): organic builds an audience and shows which messages land, and paid scales the winners. We can do either or both.' },
       { q: 'How many ad variations do you produce?', a: 'Every paid piece comes with at least two hook variations, so your team can test from day one.' },
       { q: 'Do we need to be on camera?', a: 'No. [We cast creators and presenters](/blog/social-content-without-founder-on-camera) from our network of 300+ vetted UK creators.' },
+      { q: 'What does a short-form content agency do for an app?', a: 'It makes the videos that get people to stop, understand the app and download it. We plan the concepts, cast creators and presenters, film and edit in-house, and make paid creative with at least two hooks per piece. Your team or your media agency runs the spend.' },
+      { q: 'Should we start with organic or paid social?', a: 'Run both, but let organic lead the creative. Videos that earn shares and watch time organically are the safest ones to put ad spend behind.' },
+      { q: 'Can we run our organic TikToks as paid ads?', a: 'Yes, if your usage rights allow it. Content from The Social Vision comes with perpetual usage rights, including ads from your own brand account.' },
+      { q: 'Do Spark Ads need the creator’s permission?', a: 'If the Spark Ad runs from the creator’s own post or handle, yes: that needs the creator’s authorisation and a separate written agreement. Ads from your brand account’s own posts don’t.' },
+      { q: 'How should we judge organic content for an app?', a: 'On downloads or sign-ups over a month, not per video. Organic content builds an audience over weeks, so judge it over weeks.' },
+      { q: 'How much does app content cost?', a: 'It’s a monthly retainer, scoped to your goals, formats and how much content you need. The initial term is 3 months, then it rolls with 30 days’ notice. We don’t publish a per-video rate. You get a proposal after a discovery call.' },
     ],
     closing: 'Your app deserves more than 300 views.',
   },

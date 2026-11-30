@@ -17,6 +17,7 @@ const INDUSTRY_UPDATED: Record<string, string> = {
   'street-interviews': '2026-11-26',
   education: '2026-11-30',
   fintech: '2026-11-30',
+  apps: '2026-11-30',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
