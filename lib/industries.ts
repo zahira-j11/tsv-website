@@ -67,9 +67,34 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Creator-led explainers.', body: "Short, plain-English answers to the questions people actually search for. This is the content that keeps getting found months after it's posted." },
       { title: 'Paid creative built to test.', href: '/paid-social-creative', body: 'Paid Social Productions and Remote Creator UGC, made in volume so your performance team can test hooks and scale what wins.' },
     ],
+    steps: {
+      heading: 'How a month of fintech content runs',
+      items: [
+        ['We agree the guardrails first.', 'You send the banned phrases and claims, the disclaimer in the words you need on screen, and what the content must not look like, before we write anything.'],
+        ['We pitch the concepts.', 'Questions, scenarios and hooks come in the monthly pitch, and you approve every concept before we shoot.'],
+        ['We film.', 'Street interviews happen where working adults and would-be buyers are, not where tourists are. For Remote Creator UGC, creators in our UK network film to the brief we wrote.'],
+        ['We edit in-house.', 'Every video carries the disclaimer you need.'],
+        ['Compliance signs off.', 'Nothing goes live until your compliance team is happy. A comment on the cut can ask for a disclaimer to be longer or for a line to come out.'],
+      ],
+    },
     processHeading: 'Built for regulated categories',
     processBody:
       "You approve every concept before we shoot and every edit before it goes live. Disclaimers are written into the brief from the start, not added at the end, and your compliance team's sign-off is part of the process. We've done this for mortgage and money brands, so we know where the lines are and how to make content that's still worth watching inside them.",
+    extra: [
+      {
+        heading: 'Why street interviews work for finance',
+        paras: [
+          'In a street interview, the brand doesn’t make claims. It asks questions, and members of the public answer in their own words. A stranger can say buying a home feels impossible or that mortgages are confusing. Habito could never open an advert with that, but in a street interview it’s the hook.',
+          'About 95% of what we made for Habito was street interviews. Picking one format and sticking with it is what made the account grow. Each video taught the platform who to show the next one to, and the audience started to recognise the series.',
+        ],
+      },
+      {
+        heading: 'Lo-fi over clickbait',
+        paras: [
+          'For a money app, trust matters more than a shocking hook. [Lo-fi videos](/blog/lo-fi-vs-high-production-video) with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can’t stand behind.',
+        ],
+      },
+    ],
     resultsHeading: 'Results from financial brands',
     results: [
       { slug: 'habito', client: 'Habito', body: "a digital mortgage broker that hadn't posted on social for over a year. Street interviews about buying a home took it to 25 million organic views in 8 months with zero ad spend, and average views per video from about 1,000 to 156,000." },
@@ -81,11 +106,27 @@ export const INDUSTRIES: Industry[] = [
       role: 'Digital Marketing Manager, Habito',
     },
     clientsLine: "Financial brands we've worked with include Habito, Plum and Freetrade.",
+    docsLinks: [
+      ['Regulated brands', '/docs/regulated-brands'],
+      ['Habito case study', '/case-studies/habito'],
+      ['Plum case study', '/case-studies/plum'],
+      ['Street interviews', '/street-interviews'],
+      ['Paid social creative', '/paid-social-creative'],
+      ['UGC agency', '/ugc-agency'],
+      ['Usage rights', '/docs/ugc-usage-rights'],
+      ['Partnership ads', '/docs/partnership-ads'],
+    ],
     faqs: [
       { q: 'Can short-form content work for regulated financial brands?', a: 'Yes. Habito, a mortgage broker, reached 25 million organic views in 8 months. The key is formats that create interest without making claims, like street interviews, with compliance sign-off built into every brief.' },
       { q: 'How do you handle compliance?', a: 'Disclaimers go into the brief from the start, you approve concepts before filming and edits before posting, and nothing goes live until your compliance team is happy.' },
       { q: 'What formats work best for fintech on TikTok?', a: 'Street interviews about money, relatable storytime scenarios and plain-English explainers tend to perform best organically. For paid, a pipeline of [Paid Social Productions](/paid-social-creative) and [Remote Creator UGC](/ugc-agency) lets you test and scale.' },
       { q: 'Can you do organic and paid together?', a: 'Yes. Habito is organic, Plum is paid creative, and many brands use us for both.' },
+      { q: 'What does a fintech content agency do?', a: 'It makes social content a financial brand can stand behind. We plan the concepts, film street interviews or brief creators, edit in-house with your disclaimers, and nothing goes live until your compliance team signs off.' },
+      { q: 'Can a mortgage brand use street interviews?', a: 'Yes. The brand asks the questions and the public gives the answers, so the video doesn’t make product claims. The banned phrases, the disclaimer and the questions are agreed before filming.' },
+      { q: 'What do you need from our compliance team?', a: 'Banned phrases and claims, the disclaimer in the words you need on screen, and what the content must not look like. Send them at onboarding, before we write anything.' },
+      { q: 'How long until fintech content shows results?', a: 'The first three months are for testing. For [Habito](/case-studies/habito), average views per video went from about 1,000 to 156,000 over 8 months, and the account reached 25 million organic views in that time.' },
+      { q: 'Who owns the content you make?', a: 'You get perpetual usage rights, including running the videos as ads from your own brand account. Spark Ads, whitelisting and partnership ads run under the creator’s name, so they need a separate written agreement and the creator’s authorisation.' },
+      { q: 'How much does fintech content cost?', a: 'It’s a monthly retainer, scoped to your goals, formats and how much content you need. The initial term is 3 months, then it rolls with 30 days’ notice. We don’t publish a per-video rate. You get a proposal after a discovery call.' },
     ],
     closing: 'Your fintech brand deserves more than 300 views.',
   },
