@@ -303,7 +303,7 @@ export const INDUSTRIES: Industry[] = [
         paras: [
           'The first three months are for testing. A format needs to run at least six to 12 times before you decide it doesn’t work.',
           'When something wins, most of the next batch stays with it, a smaller share iterates on it, and a little is pure testing. That’s [the 70/20/10 rule](/blog/70-20-10-content-rule). The things we change are the hook, the on-screen copy, the design, the format, the creator, and on paid, a harder call to action against a softer one.',
-          'For regulated brands, lo-fi videos with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can’t stand behind. Send your banned phrases and disclaimer lines at onboarding, and nothing goes live until compliance signs off.',
+          'For regulated brands, [lo-fi videos](/blog/lo-fi-vs-high-production-video) with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can’t stand behind. Send your banned phrases and disclaimer lines at onboarding, and nothing goes live until compliance signs off.',
         ],
       },
     ],

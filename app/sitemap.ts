@@ -11,6 +11,11 @@ const UGC_AGENCY_UPDATED = '2026-11-24';
 // Case and industry pages gained links on existing phrases on 18 Nov.
 const CASES_UPDATED = '2026-11-18';
 const INDUSTRIES_UPDATED = '2026-11-18';
+// Service pages whose copy changed after that.
+const INDUSTRY_UPDATED: Record<string, string> = {
+  'paid-social-creative': '2026-11-26',
+  'street-interviews': '2026-11-26',
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -43,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...INDUSTRIES.map(i => ({
       url: `${SITE_URL}${industryPath(i)}`,
-      lastModified: new Date(INDUSTRIES_UPDATED),
+      lastModified: new Date(INDUSTRY_UPDATED[i.slug] ?? INDUSTRIES_UPDATED),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

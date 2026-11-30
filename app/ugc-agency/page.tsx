@@ -222,7 +222,7 @@ export default function UgcAgencyPage() {
           <section style={{ marginBottom: 56 }}>
             <h2 style={h2}>How we pick creators</h2>
             <p style={body}>
-              We cast from 300+ creators across the UK. They&rsquo;re real people, not AI, across ages, accents and backgrounds. For an ongoing brand we build a roster you&rsquo;ve already approved, often 10 to 30 creators, so a new idea doesn&rsquo;t start casting from zero. When a script needs a particular dynamic, such as a couple or two colleagues, we cast for that. We work in English only.
+              We cast from 300+ creators across the UK. They&rsquo;re <a href="/blog/ai-generated-video-tiktok">real people, not AI</a>, across ages, accents and backgrounds. For an ongoing brand we build a roster you&rsquo;ve already approved, often 10 to 30 creators, so a new idea doesn&rsquo;t start casting from zero. When a script needs a particular dynamic, such as a couple or two colleagues, we cast for that. We work in English only.
             </p>
           </section>
 

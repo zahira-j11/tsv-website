@@ -162,7 +162,7 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
       {
         h: 'Lo-fi over clickbait',
         paras: [
-          "For a money app, trust matters more than a shocking hook. Lo-fi videos with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can't stand behind.",
+          "For a money app, trust matters more than a shocking hook. [Lo-fi videos](/blog/lo-fi-vs-high-production-video) with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can't stand behind.",
         ],
       },
       {
