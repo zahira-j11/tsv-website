@@ -56,6 +56,7 @@ const FOOTER_COLUMNS: { title:string; links:FooterLink[] }[] = [
     { label:'Pricing', section:'pricing' },
   ]},
   { title:'Work with us', links:[
+    { label:'Client Portal', href:'https://www.tsvportal.co.uk/portal/login', external:true },
     { label:'For Creators', href:'https://www.tsvportal.co.uk/creator', external:true },
     { label:'Talk to our team', href:'#book-a-call' },
     { label:'FAQ', section:'faq' },
@@ -367,7 +368,9 @@ function StatCounter({ target, suffix, active, fmt }: { target:number; suffix:st
     let raf = 0;
     const t0 = performance.now(), dur = 1800;
     const tick = (now: number) => {
-      const p = Math.min((now - t0) / dur, 1);
+      // The first frame's timestamp can fall just before t0; clamp so the
+      // eased value never dips below zero ("-2M+").
+      const p = Math.min(Math.max((now - t0) / dur, 0), 1);
       setVal(Math.round(target * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -780,9 +783,9 @@ export default function MarketingPage() {
             <img src="/logos/tsv-logo-mark.png" alt="The Social Vision" style={{ width:38, height:38, borderRadius:'50%', objectFit:'cover', flexShrink:0 }} />
           </a>
           {/* Links */}
-          <div className="mkt-hidden-mobile" style={{ display:'flex', gap:28, flex:1, justifyContent:'center' }}>
+          <div className="mkt-hidden-mobile mkt-nav-links" style={{ display:'flex', gap:28, flex:1, justifyContent:'center' }}>
             {([['How it works','how-it-works'],['Services','services'],['Case Studies','cases'],['Pricing','pricing'],['Testimonials','testimonials']] as [string,string][]).map(([l,id])=>(
-              <button key={id} onClick={()=>go(id)} style={{ background:'none', border:'none', color:MU, fontSize:13, fontWeight:600, cursor:'pointer', padding:0, transition:'color 150ms', fontFamily:'inherit' }}
+              <button key={id} onClick={()=>go(id)} className={id==='testimonials' ? 'mkt-nav-tablet-hide' : undefined} style={{ background:'none', border:'none', color:MU, fontSize:13, fontWeight:600, cursor:'pointer', padding:0, transition:'color 150ms', fontFamily:'inherit' }}
                 onMouseEnter={e=>(e.currentTarget.style.color=PD)} onMouseLeave={e=>(e.currentTarget.style.color=MU)}>{l}</button>
             ))}
             <a href="/blog" style={{ color:MU, fontSize:13, fontWeight:600, textDecoration:'none', transition:'color 150ms' }}
@@ -792,6 +795,7 @@ export default function MarketingPage() {
           <div style={{ display:'flex', alignItems:'center', gap:8, flexShrink:0 }}>
             <a href="https://www.tsvportal.co.uk/creator" target="_blank" rel="noopener noreferrer" className="mkt-hidden-mobile" style={{ color:MU, fontSize:13, fontWeight:600, textDecoration:'none', padding:'10px 8px', transition:'color 150ms' }}
               onMouseEnter={e=>(e.currentTarget.style.color=PD)} onMouseLeave={e=>(e.currentTarget.style.color=MU)}>For Creators</a>
+            <a href="https://www.tsvportal.co.uk/portal/login" target="_blank" rel="noopener noreferrer" className="mkt-hidden-mobile mkt-nav-portal">Client Portal</a>
             <a href={BOOK_CALL_HREF} onClick={e=>{ e.preventDefault(); bookCall('nav_book'); }} className="mkt-hidden-mobile" style={{ display:'inline-block', background:PD, color:'#fff', fontSize:13, fontWeight:700, padding:'10px 20px', borderRadius:100, textDecoration:'none', transition:'opacity 160ms' }}
               onMouseEnter={e=>(e.currentTarget.style.opacity='.88')} onMouseLeave={e=>(e.currentTarget.style.opacity='1')}>Book a call</a>
             <button onClick={()=>setMenu(!menu)} className="mkt-show-mobile mkt-nav-menu-btn" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}
@@ -808,6 +812,7 @@ export default function MarketingPage() {
               <button key={id} onClick={()=>go(id)} style={{ display:'block', width:'100%', textAlign:'left', background:'none', border:'none', color:MU, fontSize:15, fontWeight:600, cursor:'pointer', padding:'12px 0', borderBottom:`1px solid ${BR}`, fontFamily:'inherit' }}>{l}</button>
             ))}
             <a href="/blog" onClick={()=>setMenu(false)} style={{ display:'block', color:MU, fontSize:15, fontWeight:600, textDecoration:'none', padding:'12px 0', borderBottom:`1px solid ${BR}` }}>Blog</a>
+            <a href="https://www.tsvportal.co.uk/portal/login" target="_blank" rel="noopener noreferrer" onClick={()=>setMenu(false)} style={{ display:'block', color:MU, fontSize:15, fontWeight:600, textDecoration:'none', padding:'12px 0', borderBottom:`1px solid ${BR}` }}>Client Portal</a>
             <a href="https://www.tsvportal.co.uk/creator" target="_blank" rel="noopener noreferrer" onClick={()=>setMenu(false)} style={{ display:'block', color:MU, fontSize:15, fontWeight:600, textDecoration:'none', padding:'12px 0', borderBottom:`1px solid ${BR}` }}>For Creators</a>
             <a href={BOOK_CALL_HREF} onClick={e=>{ e.preventDefault(); bookCall('nav_book_mobile'); }} style={{ display:'block', background:PD, color:'#fff', textAlign:'center', fontWeight:700, fontSize:14, padding:14, borderRadius:100, textDecoration:'none', marginTop:16 }}>Book a call</a>
           </div>
@@ -830,7 +835,7 @@ export default function MarketingPage() {
           {/* Left: copy */}
           <div style={{ flex:'1 1 780px', minWidth:0 }}>
 
-            <h1 className="mkt-h2 mkt-hero-h1" style={{ fontFamily:'var(--font-display)', fontSize:'clamp(32px,4.5vw,60px)', fontWeight:800, lineHeight:1, letterSpacing:'-.055em', marginBottom:32, color:PD }}>
+            <h1 className="mkt-hero-h1" style={{ fontFamily:'var(--font-display)', fontSize:'clamp(32px,4.5vw,60px)', fontWeight:800, lineHeight:1, letterSpacing:'-.055em', marginBottom:32, color:PD }}>
               Your brand{' '}<br className="mkt-br-m" />
               deserves{' '}<br className="mkt-br-d" />
               more{' '}<br className="mkt-br-m" />
@@ -841,8 +846,8 @@ export default function MarketingPage() {
               Imagine never having to think about what to post, who’s going to film it or whether anyone’s going to watch it. We handle your organic social and paid ad creative from idea to finished content.
             </p>
 
-            <div className="mkt-h4 mkt-hero-ctas" style={{ display:'flex', gap:16, flexWrap:'wrap' }}>
-              <a href={BOOK_CALL_HREF} onClick={e=>{ e.preventDefault(); bookCall('hero_talk'); }} className="mkt-glow-cta" style={{ ...btnP, ...HERO_BTN, border:'2px solid transparent' }}
+            <div className="mkt-hero-ctas" style={{ display:'flex', gap:16, flexWrap:'wrap' }}>
+              <a href={BOOK_CALL_HREF} onClick={e=>{ e.preventDefault(); bookCall('hero_talk'); }} style={{ ...btnP, ...HERO_BTN, border:'2px solid transparent' }}
                 onMouseEnter={e=>{ (e.currentTarget as HTMLElement).style.transform='translateY(-2px)'; }}
                 onMouseLeave={e=>{ (e.currentTarget as HTMLElement).style.transform='none'; }}>
                 Talk to our team

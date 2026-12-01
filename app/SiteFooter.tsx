@@ -44,6 +44,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'Pricing', href: '/#pricing' },
   ]},
   { title: 'Work with us', links: [
+    { label: 'Client Portal', href: 'https://www.tsvportal.co.uk/portal/login', external: true },
     { label: 'For Creators', href: 'https://www.tsvportal.co.uk/creator', external: true },
     { label: 'Talk to our team', href: '/#book-a-call' },
     { label: 'FAQ', href: '/#faq' },

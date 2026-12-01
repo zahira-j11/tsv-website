@@ -223,16 +223,12 @@ body::before {
 }
 .mkt-glow-cta { animation: mkt-glow-cta 2.8s ease-in-out infinite; }
 
-/* Hero staggered entrance */
+/* Hero entrance: only the phone stack fades in. The headline, intro and
+   buttons are visible from first paint so the hero is never blank. */
 @keyframes mkt-hero-in {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0);    }
 }
-.mkt-h1 { animation: mkt-hero-in 1s cubic-bezier(0.16,1,0.3,1) both 0.1s; }
-.mkt-h2 { animation: mkt-hero-in 1s cubic-bezier(0.16,1,0.3,1) both 0.25s; }
-.mkt-h3 { animation: mkt-hero-in 1s cubic-bezier(0.16,1,0.3,1) both 0.4s; }
-.mkt-h4 { animation: mkt-hero-in 1s cubic-bezier(0.16,1,0.3,1) both 0.55s; }
-.mkt-h5 { animation: mkt-hero-in 1s cubic-bezier(0.16,1,0.3,1) both 0.7s; }
 .mkt-phones-in { animation: mkt-hero-in 1.3s cubic-bezier(0.16,1,0.3,1) both 0.35s; }
 
 /* ── Floating orbs — multi-point drift ──────────────────── */
@@ -397,6 +393,23 @@ body::before {
 
 /* Responsive helpers */
 .mkt-hero-h1 { white-space: normal; }
+
+/* Nav "Client Portal": outline pill, same height as "Book a call" */
+.mkt-nav-portal {
+  display: inline-block; box-sizing: border-box; padding: 8px 18px;
+  border: 2px solid #E4DCFF; border-radius: 100px; background: #fff;
+  color: #21005D; font-size: 13px; font-weight: 700; text-decoration: none;
+  transition: border-color 150ms, color 150ms;
+}
+.mkt-nav-portal:hover { border-color: #7C01FF; color: #7C01FF; }
+
+/* Tablet widths: the desktop nav (with both portal links) only fits from
+   ~980px, so drop Testimonials there, as the phone menu already does,
+   and tighten the gaps between the centre links. */
+@media (min-width: 769px) and (max-width: 980px) {
+  .mkt-nav-tablet-hide { display: none !important; }
+  .mkt-nav-links       { gap: 20px !important; }
+}
 
 @media (max-width: 768px) {
   .mkt-hidden-mobile  { display: none !important; }
