@@ -18,6 +18,8 @@ const INDUSTRY_UPDATED: Record<string, string> = {
   education: '2026-11-30',
   fintech: '2026-11-30',
   apps: '2026-11-30',
+  // Set to the publish date when it goes live.
+  'social-media-agency-london': '2026-12-01',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

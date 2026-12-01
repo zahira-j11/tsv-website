@@ -11,6 +11,8 @@
  * render [label](href) links (FAQ schema gets the plain words).
  */
 
+export type Extra = { heading: string; paras: string[]; bullets?: string[]; after?: string[] };
+
 export type Industry = {
   slug: string;
   /** Where the page lives, if not /industries/{slug} (formats like street interviews). */
@@ -27,17 +29,23 @@ export type Industry = {
    */
   headline?: [string, string];
   intro: string[];
+  /** Optional Quick answer shown under the intro (also added to the FAQ schema). */
+  quickAnswer?: { q: string; a: string };
+  /** Optional prose sections shown straight after the intro, before the formats. */
+  lead?: Extra[];
+  /** Leave `formats` empty to skip the formats section. */
   formatsHeading: string;
   /** `href` links a format's title to its own page (e.g. /street-interviews). */
   formats: { title: string; body: string; href?: string }[];
   /** Optional numbered steps, shown after the formats. Each item is [bold lead, rest]. */
   steps?: { heading: string; items: [string, string][] };
-  processHeading: string;
-  processBody: string;
+  /** Optional; pages whose steps already cover the process can leave it out. */
+  processHeading?: string;
+  processBody?: string;
   /** Optional comparison table; the last row (us) is highlighted. Row cells start with the row label. */
   compare?: { heading: string; head: string[]; rows: string[][]; after?: string };
   /** Optional prose sections after the process section. */
-  extra?: { heading: string; paras: string[]; bullets?: string[]; after?: string[] }[];
+  extra?: Extra[];
   resultsHeading: string;
   results: { slug: string; client: string; body: string }[];
   quote?: { text: string; name: string; role: string };
@@ -46,6 +54,9 @@ export type Industry = {
   docsLinks?: [string, string][];
   faqs: { q: string; a: string }[];
   closing: string;
+  /** Optional line under the closing heading, and button label. */
+  closingBody?: string;
+  closingCta?: string;
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -478,6 +489,100 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Do you work with regulated brands?', a: 'Yes. [Plum](/case-studies/plum), a money app, is our paid example, and every video carries the disclaimer it needs. Send your banned phrases and disclaimer lines at onboarding, and nothing goes live until compliance signs off.' },
     ],
     closing: 'Your performance team deserves creative as fast as it can test.',
+  },
+  {
+    slug: 'social-media-agency-london',
+    path: '/social-media-agency-london',
+    label: 'London social media agency',
+    metaTitle: 'Social Media Agency in London | The Social Vision',
+    metaDescription:
+      'London social media and content agency for in-house brand teams. We plan, cast, film, edit and post TikTok, Reels and Shorts, organic and paid, every month.',
+    headlineStart: '',
+    headline: ['London social media and content agency for brands that want ', 'more than 300 views'],
+    intro: [
+      'The Social Vision is a London social media and content agency. We specialise in short-form video: we plan, cast, film, edit and post TikTok, Instagram Reels and YouTube Shorts content for brands, from organic content that builds an audience to paid creative your performance team can scale.',
+      'We work alongside in-house marketing teams, either as a full-service extension of your social team or handling creators and production while your team leads strategy.',
+    ],
+    quickAnswer: {
+      q: 'What does a London social media agency like The Social Vision do?',
+      a: 'We run the short-form side of your social media every month: strategy, casting, filming, editing, posting and reporting, on one retainer. Creator fees are included. Ad spend is not.',
+    },
+    lead: [
+      {
+        heading: 'What a monthly retainer covers',
+        paras: [],
+        bullets: [
+          'A dedicated account manager',
+          'A monthly strategy call and a monthly analytics call',
+          'Pre-production, creator sourcing and casting',
+          'Filming, in London or remotely with creators from our network of 300+ vetted UK creators',
+          'Editing in-house, captions and hashtags',
+          'Revisions, with the number of rounds agreed in each brief',
+          'Scheduling and organic posting on your channels',
+          'Monthly performance reporting',
+          'Perpetual usage rights, including running the content as ads from your own brand account',
+        ],
+        after: ['Not included: ad spend, influencer campaigns and edit-only work.'],
+      },
+    ],
+    formatsHeading: '',
+    formats: [],
+    steps: {
+      heading: 'How a month runs',
+      items: [
+        ['Strategy call.', 'We agree the goals, formats and content plan for the month with your team.'],
+        ['Casting and pre-production.', 'We match creators from our network to the plan and write the scripts or interview questions.'],
+        ['Filming.', '[Street interviews](/street-interviews) and productions are filmed in London. [Remote Creator UGC](/ugc-agency) is filmed by creators across the UK to our brief.'],
+        ['Edit and approval.', 'We edit in-house. You approve concepts before we shoot and edits before anything goes live.'],
+        ['Posting and reporting.', 'We schedule and post, then the analytics call shapes next month’s plan.'],
+      ],
+    },
+    compare: {
+      heading: 'Which kind of London agency do you need?',
+      head: ['Type of agency', 'What they do', 'Best for'],
+      rows: [
+        ['Global creative agency', 'Big campaigns, cultural strategy, multi-market work', 'Brands with large campaign budgets'],
+        ['Social media management agency', 'Daily posting, community management, moderation', 'Brands that need someone running every channel day to day'],
+        ['Influencer marketing agency', 'Paid posts on creators’ own channels', 'Reach through creators’ audiences'],
+        ['Short-form social media and content agency (us)', 'Strategy, filming, editing and posting short-form video for your own channels, organic and paid', 'In-house teams that need a steady flow of video that performs'],
+      ],
+      after: 'We don’t run influencer campaigns. Everything we make lives on your channels and you keep the rights.',
+    },
+    extra: [
+      {
+        heading: 'Why work with a London-based agency',
+        paras: [
+          'We’re based in London and film here most weeks. Street interview shoots happen across the city, from commuter areas like the City and King’s Cross to wherever your audience actually is, with 20–25 people on a typical shoot. Being in London means we can shoot at a week’s notice and your team can come along. We also work with brands across the UK, using remote creators where filming in person isn’t needed.',
+        ],
+      },
+    ],
+    resultsHeading: 'Results',
+    results: [
+      { slug: 'habito', client: 'Habito', body: '25M+ organic views in 8 months with zero ad spend' },
+      { slug: 'uni-compare', client: 'Uni Compare', body: '1M+ views in the first 8 weeks' },
+      { slug: 'talab', client: 'TALAB', body: 'from launch with no audience to 6,000 users' },
+      { slug: 'plum', client: 'Plum', body: 'a dedicated paid social creative partner for Paid Social Productions and Remote Creator UGC' },
+    ],
+    docsLinks: [
+      ['What a content retainer includes', '/docs/reference/pricing'],
+      ['Street interview content', '/street-interviews'],
+      ['Paid social creative', '/paid-social-creative'],
+      ['Remote Creator UGC', '/ugc-agency'],
+    ],
+    faqs: [
+      { q: 'Are you a social media agency or a content agency?', a: 'Both. We plan, make and post short-form video for your social channels every month, so we run that part of your social media rather than handing over files.' },
+      { q: 'How much does a social media agency in London cost?', a: 'It depends on volume, formats and whether the content is organic, paid or both. We work on a monthly retainer scoped after a discovery call, with a 3-month initial term and then 30 days’ notice. Ad spend is separate. We don’t publish a rate card.' },
+      { q: 'Do you post the content for us?', a: 'Yes. Scheduling and organic posting are included in the retainer, along with monthly performance reporting.' },
+      { q: 'Do you only work with London brands?', a: 'No. We’re based in London and film here, and we work with brands across the UK.' },
+      { q: 'How quickly can we start?', a: 'First content is usually live within 14–21 days of signing.' },
+      { q: 'Which platforms do you cover?', a: 'TikTok, Instagram and YouTube, in English.' },
+      { q: 'Can you work alongside our in-house team?', a: 'Yes. Most of our clients have an in-house marketing team. We can be a full-service extension or handle creators and production while your team leads strategy.' },
+      { q: 'Do you run paid ads?', a: 'We make the paid creative. Your team or your media agency runs the ad spend.' },
+      { q: 'Do you run influencer campaigns?', a: 'No. We make content with our creators for your own channels.' },
+    ],
+    closing: 'Your brand deserves more than 300 views.',
+    closingBody: 'Tell us where your social is stuck and we’ll show you what we’d change.',
+    closingCta: 'Book a discovery call',
   },
 ];
 

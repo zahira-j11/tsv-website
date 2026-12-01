@@ -3,7 +3,7 @@ import SiteNav from '../SiteNav';
 import SiteFooter from '../SiteFooter';
 import TrackedLink from '../case-studies/TrackedLink';
 import { RichText } from '@/components/docs/RichText';
-import { industryPath, type Industry } from '@/lib/industries';
+import { industryPath, type Industry, type Extra } from '@/lib/industries';
 import { BOOK_CALL_HREF } from '@/lib/caseStudies';
 import { SITE_URL } from '@/lib/blog';
 
@@ -47,7 +47,7 @@ function JsonLd({ ind }: { ind: Industry }) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: ind.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+      mainEntity: [...(ind.quickAnswer ? [ind.quickAnswer] : []), ...ind.faqs].map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
     },
     {
       '@context': 'https://schema.org',
@@ -63,6 +63,21 @@ function JsonLd({ ind }: { ind: Industry }) {
 
 const h2: React.CSSProperties = { ...DISP, fontSize: 'clamp(24px,3vw,34px)', fontWeight: 800, letterSpacing: '-.04em', lineHeight: 1.12, margin: '0 0 18px' };
 const body: React.CSSProperties = { fontSize: 16.5, lineHeight: 1.8, color: MU, margin: '0 0 14px' };
+
+function ExtraSection({ x }: { x: Extra }) {
+  return (
+    <section style={{ marginBottom: 56 }}>
+      <h2 style={h2}>{x.heading}</h2>
+      {x.paras.map(p => <p key={p.slice(0, 24)} style={body}><RichText text={p} /></p>)}
+      {x.bullets && (
+        <ul style={{ margin: '0 0 14px', paddingLeft: 22 }}>
+          {x.bullets.map(b => <li key={b.slice(0, 24)} style={{ ...body, marginBottom: 8 }}><RichText text={b} /></li>)}
+        </ul>
+      )}
+      {x.after?.map(p => <p key={p.slice(0, 24)} style={body}><RichText text={p} /></p>)}
+    </section>
+  );
+}
 
 /** The shared layout for /industries/[slug] and format pages like /street-interviews. */
 export default function IndustryView({ ind }: { ind: Industry }) {
@@ -97,9 +112,18 @@ export default function IndustryView({ ind }: { ind: Industry }) {
                 : <>{ind.headlineStart} more than <span className="mkt-gradient-text">300 views.</span></>}
             </h1>
             {ind.intro.map(p => <p key={p.slice(0, 24)} style={{ ...body, fontSize: 18 }}><RichText text={p} /></p>)}
+            {ind.quickAnswer && (
+              <div style={{ background: WH, border: `1.5px solid ${BR}`, borderRadius: 18, padding: '20px 22px', marginTop: 24 }}>
+                <p style={{ fontSize: 12, fontWeight: 800, color: P, margin: '0 0 6px' }}>Quick answer</p>
+                <p style={{ ...DISP, fontSize: 17, fontWeight: 800, margin: '0 0 8px' }}>{ind.quickAnswer.q}</p>
+                <p style={{ ...body, margin: 0 }}><RichText text={ind.quickAnswer.a} /></p>
+              </div>
+            )}
           </header>
 
-          <section style={{ marginBottom: 56 }}>
+          {ind.lead?.map(x => <ExtraSection key={x.heading} x={x} />)}
+
+          {ind.formats.length > 0 && <section style={{ marginBottom: 56 }}>
             <h2 style={h2}>{ind.formatsHeading}</h2>
             <div className="ind-formats" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 14 }}>
               {ind.formats.map(f => (
@@ -111,7 +135,7 @@ export default function IndustryView({ ind }: { ind: Industry }) {
                 </div>
               ))}
             </div>
-          </section>
+          </section>}
 
           {ind.steps && (
             <section style={{ marginBottom: 56 }}>
@@ -124,10 +148,12 @@ export default function IndustryView({ ind }: { ind: Industry }) {
             </section>
           )}
 
-          <section style={{ marginBottom: 56 }}>
-            <h2 style={h2}>{ind.processHeading}</h2>
-            <p style={body}><RichText text={ind.processBody} /></p>
-          </section>
+          {ind.processBody && (
+            <section style={{ marginBottom: 56 }}>
+              <h2 style={h2}>{ind.processHeading}</h2>
+              <p style={body}><RichText text={ind.processBody} /></p>
+            </section>
+          )}
 
           {ind.compare && (
             <section style={{ marginBottom: 56 }}>
@@ -151,18 +177,7 @@ export default function IndustryView({ ind }: { ind: Industry }) {
             </section>
           )}
 
-          {ind.extra?.map(x => (
-            <section key={x.heading} style={{ marginBottom: 56 }}>
-              <h2 style={h2}>{x.heading}</h2>
-              {x.paras.map(p => <p key={p.slice(0, 24)} style={body}><RichText text={p} /></p>)}
-              {x.bullets && (
-                <ul style={{ margin: '0 0 14px', paddingLeft: 22 }}>
-                  {x.bullets.map(b => <li key={b.slice(0, 24)} style={{ ...body, marginBottom: 8 }}><RichText text={b} /></li>)}
-                </ul>
-              )}
-              {x.after?.map(p => <p key={p.slice(0, 24)} style={body}><RichText text={p} /></p>)}
-            </section>
-          ))}
+          {ind.extra?.map(x => <ExtraSection key={x.heading} x={x} />)}
 
           <section style={{ marginBottom: 56 }}>
             <h2 style={h2}>{ind.resultsHeading}</h2>
@@ -205,8 +220,8 @@ export default function IndustryView({ ind }: { ind: Industry }) {
 
           <section style={{ background: `linear-gradient(150deg,${PD} 0%,${P} 100%)`, color: '#fff', borderRadius: 24, padding: '36px 32px', textAlign: 'center' }}>
             <h2 style={{ ...DISP, fontSize: 'clamp(24px,3vw,32px)', fontWeight: 800, letterSpacing: '-.03em', margin: '0 0 10px' }}>{ind.closing}</h2>
-            <p style={{ fontSize: 15.5, color: 'rgba(255,253,237,0.75)', lineHeight: 1.7, margin: '0 auto 22px', maxWidth: 520 }}>Book a call and we&rsquo;ll show you what we&rsquo;d make.</p>
-            <TrackedLink href={BOOK_CALL_HREF} location={`industry_${ind.slug}`} style={{ display: 'inline-block', background: '#FFD600', color: PD, fontWeight: 800, fontSize: 14, padding: '13px 26px', borderRadius: 100, textDecoration: 'none' }}>Book a call</TrackedLink>
+            <p style={{ fontSize: 15.5, color: 'rgba(255,253,237,0.75)', lineHeight: 1.7, margin: '0 auto 22px', maxWidth: 520 }}>{ind.closingBody ?? <>Book a call and we&rsquo;ll show you what we&rsquo;d make.</>}</p>
+            <TrackedLink href={BOOK_CALL_HREF} location={`industry_${ind.slug}`} style={{ display: 'inline-block', background: '#FFD600', color: PD, fontWeight: 800, fontSize: 14, padding: '13px 26px', borderRadius: 100, textDecoration: 'none' }}>{ind.closingCta ?? 'Book a call'}</TrackedLink>
           </section>
         </main>
       </div>
