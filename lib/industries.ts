@@ -54,6 +54,9 @@ export type Industry = {
   docsLinks?: [string, string][];
   faqs: { q: string; a: string }[];
   closing: string;
+  /** Optional Service schema overrides, for pages that aren't only about short-form video. */
+  serviceType?: string;
+  areaServedCity?: string;
   /** Optional line under the closing heading, and button label. */
   closingBody?: string;
   closingCta?: string;
@@ -583,6 +586,8 @@ export const INDUSTRIES: Industry[] = [
     closing: 'Your brand deserves more than 300 views.',
     closingBody: 'Tell us where your social is stuck and we’ll show you what we’d change.',
     closingCta: 'Book a discovery call',
+    serviceType: 'Social media marketing and short-form video content',
+    areaServedCity: 'London',
   },
 ];
 

@@ -38,11 +38,13 @@ function JsonLd({ ind }: { ind: Industry }) {
       '@type': 'Service',
       // Format and service pages (own path) are named as they are; industries get a prefix.
       name: ind.path ? ind.label : `Short-form content for ${ind.label.toLowerCase()}`,
-      serviceType: 'Short-form video content (TikTok, Instagram Reels, YouTube Shorts)',
+      serviceType: ind.serviceType ?? 'Short-form video content (TikTok, Instagram Reels, YouTube Shorts)',
       description: ind.metaDescription,
       url,
       provider: { '@id': `${SITE_URL}/#organization` },
-      areaServed: { '@type': 'Country', name: 'United Kingdom' },
+      areaServed: ind.areaServedCity
+        ? [{ '@type': 'City', name: ind.areaServedCity }, { '@type': 'Country', name: 'United Kingdom' }]
+        : { '@type': 'Country', name: 'United Kingdom' },
     },
     {
       '@context': 'https://schema.org',

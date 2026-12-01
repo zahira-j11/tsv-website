@@ -54,7 +54,7 @@ export const FAQ: DocPage[] = [
           },
           {
             q: 'Can you reach the US, other countries, or work in other languages?',
-            a: 'We work in English only. We are based in London and work with brands across the UK.',
+            a: 'We work in English only. We are [based in London](/social-media-agency-london) and work with brands across the UK.',
           },
           {
             q: 'Do you have examples or case studies?',
