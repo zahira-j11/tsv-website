@@ -555,7 +555,7 @@ export const INDUSTRIES: Industry[] = [
       {
         heading: 'Why work with a London-based agency',
         paras: [
-          'We’re based in London and film here most weeks. Street interview shoots happen across the city, from commuter areas like the City and King’s Cross to wherever your audience actually is, with 20–25 people on a typical shoot. Being in London means we can shoot at a week’s notice and your team can come along. We also work with brands across the UK, using remote creators where filming in person isn’t needed.',
+          'We’re based in London and film here most weeks. Street interview shoots happen [across the city](/blog/street-interview-marketing-uk), from commuter areas like the City and King’s Cross to wherever your audience actually is, with 20–25 people on a typical shoot. Being in London means we can shoot at a week’s notice and your team can come along. We also work with brands across the UK, using remote creators where filming in person isn’t needed.',
         ],
       },
     ],
