@@ -15,12 +15,12 @@ const manrope = Manrope({
 });
 
 // What search engines and AI assistants read about the site. The visible
-// homepage copy is deliberately left alone; this is where "London" and
-// "short-form content agency" live, because that is the wording AI assistants
-// have been matching buyers to.
+// homepage copy is deliberately left alone; this is where "London",
+// "short-form content agency" and "social media and content agency" live,
+// because that is the wording AI assistants match buyers to.
 const TITLE = 'The Social Vision | London Short-Form Content Agency';
 const DESCRIPTION =
-  'Your brand deserves more than 300 views. London short-form content agency for apps and consumer brands, from strategy to posting on TikTok, Reels and Shorts.';
+  'Your brand deserves more than 300 views. London social media and short-form content agency for apps and consumer brands, from strategy to posting on TikTok, Reels and Shorts.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,7 +55,7 @@ const ORGANIZATION = {
   logo: `${SITE_URL}/tsv-logo.svg`,
   image: `${SITE_URL}/logos/tsv-logo.jpeg`,
   description:
-    'London-based short-form content agency. We plan, cast, film, edit and post TikTok, Instagram Reels and YouTube Shorts content for apps and consumer brands, from organic content to paid ad creative.',
+    'London social media and content agency specialising in short-form video. We plan, cast, film, edit and post TikTok, Instagram Reels and YouTube Shorts content for apps and consumer brands, from organic content to paid ad creative.',
   slogan: 'Short-form content for brands that want to grow.',
   foundingDate: '2024-07-17',
   founder: { '@type': 'Person', '@id': FOUNDER_ID, name: 'Zahira Jaigirdar', jobTitle: 'Founder & Creative Director', sameAs: AUTHORS.zahira.sameAs },
@@ -65,6 +65,9 @@ const ORGANIZATION = {
     { '@type': 'Country', name: 'United Kingdom' },
   ],
   knowsAbout: [
+    'Social media marketing',
+    'Social media content creation',
+    'Content marketing',
     'Short-form video content',
     'TikTok marketing',
     'Instagram Reels',
