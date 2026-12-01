@@ -558,6 +558,20 @@ export const INDUSTRIES: Industry[] = [
           'We’re based in London and film here most weeks. Street interview shoots happen [across the city](/blog/street-interview-marketing-uk), from commuter areas like the City and King’s Cross to wherever your audience actually is, with 20–25 people on a typical shoot. Being in London means we can shoot at a week’s notice and your team can come along. We also work with brands across the UK, using remote creators where filming in person isn’t needed.',
         ],
       },
+      {
+        heading: 'Where we film in London',
+        paras: ['We choose the location by who you want to hear from:'],
+        bullets: [
+          '**The City and King’s Cross:** commuters and office workers. Suits most brand briefs.',
+          '**Canary Wharf:** finance and careers. A professional crowd who’ll give you an opinion once they stop.',
+          '**Shoreditch and Brick Lane:** lifestyle, fashion and food. A younger crowd, and more people stop.',
+          '**Waterloo and London Bridge:** commuters of all ages. Good for broad questions about money or lifestyle.',
+          '**Covent Garden:** the most people stop here, but it’s mostly tourists, so the answers are less useful for UK-specific questions.',
+        ],
+        after: [
+          'Productions are filmed at locations we pick for each concept. [Remote Creator UGC](/ugc-agency) is filmed by creators at home, anywhere in the UK.',
+        ],
+      },
     ],
     resultsHeading: 'Results',
     results: [
@@ -577,6 +591,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'How much does a social media agency in London cost?', a: 'It depends on volume, formats and whether the content is organic, paid or both. We work on a monthly retainer scoped after a discovery call, with a 3-month initial term and then 30 days’ notice. Ad spend is separate. We don’t publish a rate card.' },
       { q: 'Do you post the content for us?', a: 'Yes. Scheduling and organic posting are included in the retainer, along with monthly performance reporting.' },
       { q: 'Do you only work with London brands?', a: 'No. We’re based in London and film here, and we work with brands across the UK.' },
+      { q: 'Where in London do you film?', a: 'It depends on who you want to hear from. Commuter areas like the City and King’s Cross suit most briefs, Canary Wharf suits finance, and Shoreditch suits lifestyle and food. Tourist-heavy areas give fewer UK-relevant answers.' },
       { q: 'How quickly can we start?', a: 'First content is usually live within 14–21 days of signing.' },
       { q: 'Which platforms do you cover?', a: 'TikTok, Instagram and YouTube, in English.' },
       { q: 'Can you work alongside our in-house team?', a: 'Yes. Most of our clients have an in-house marketing team. We can be a full-service extension or handle creators and production while your team leads strategy.' },
