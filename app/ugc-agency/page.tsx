@@ -127,6 +127,7 @@ const LINKS = [
   ['What the retainer includes', '/docs/reference/pricing'],
   ['Usage rights', '/docs/ugc-usage-rights'],
   ['Hooks, and how many to test', '/docs/ugc-hooks'],
+  ['The best UGC agencies in the UK', '/blog/best-ugc-agencies-uk'],
   ['Paid social creative', '/paid-social-creative'],
   ['Street interviews', '/street-interviews'],
   ['Questions we get asked', '/docs/faq'],

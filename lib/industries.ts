@@ -129,6 +129,7 @@ export const INDUSTRIES: Industry[] = [
       ['UGC agency', '/ugc-agency'],
       ['Usage rights', '/docs/ugc-usage-rights'],
       ['Partnership ads', '/docs/partnership-ads'],
+      ['The best fintech social media agencies in the UK', '/blog/best-fintech-social-media-agencies-uk'],
     ],
     faqs: [
       { q: 'Can short-form content work for regulated financial brands?', a: 'Yes. Habito, a mortgage broker, reached 25 million organic views in 8 months. The key is formats that create interest without making claims, like street interviews, with compliance sign-off built into every brief.' },
@@ -220,6 +221,7 @@ export const INDUSTRIES: Industry[] = [
       ['Social content without a founder on camera', '/blog/social-content-without-founder-on-camera'],
       ['Uni Compare case study', '/case-studies/uni-compare'],
       ['TALAB case study', '/case-studies/talab'],
+      ['The best student marketing agencies in the UK', '/blog/best-student-marketing-agencies-uk'],
     ],
     faqs: [
       { q: 'What content works best for reaching students on TikTok?', a: 'Street interviews with students, useful lists and guides they want to share with friends, and content timed to moments like results day, clearing and freshers.' },
@@ -305,6 +307,7 @@ export const INDUSTRIES: Industry[] = [
       ['TALAB case study', '/case-studies/talab'],
       ['Uni Compare case study', '/case-studies/uni-compare'],
       ['Plum case study', '/case-studies/plum'],
+      ['The best short-form video agencies in the UK', '/blog/best-short-form-video-agencies-uk'],
     ],
     faqs: [
       { q: 'Can short-form content drive app downloads?', a: 'Yes. TALAB grew from launch to 6,000 users with organic short-form content driving most of that growth, and Uni Compare saw a significant rise in app downloads.' },
@@ -388,6 +391,7 @@ export const INDUSTRIES: Industry[] = [
       ['Consent', '/docs/consent'],
       ['Regulated brands', '/docs/regulated-brands'],
       ['Habito case study', '/case-studies/habito'],
+      ['The best street interview agencies in the UK', '/blog/best-street-interview-agencies-uk'],
     ],
     faqs: [
       { q: 'How long does a street interview shoot take?', a: 'Usually around four hours for one day, with the presenter, a videographer and someone from our team.' },
@@ -477,6 +481,7 @@ export const INDUSTRIES: Industry[] = [
       ['Partnership ads', '/docs/partnership-ads'],
       ['Regulated brands', '/docs/regulated-brands'],
       ['UGC agency', '/ugc-agency'],
+      ['The best UGC agencies in the UK', '/blog/best-ugc-agencies-uk'],
     ],
     faqs: [
       { q: 'How quickly can we get new creative?', a: 'First content goes live within 14 to 21 days of signing. After that, we deliver new ads on a rolling basis every month.' },
@@ -585,6 +590,8 @@ export const INDUSTRIES: Industry[] = [
       ['Street interview content', '/street-interviews'],
       ['Paid social creative', '/paid-social-creative'],
       ['Remote Creator UGC', '/ugc-agency'],
+      ['The best social media and content agencies in London', '/blog/best-social-media-agencies-london'],
+      ['The best short-form video agencies in the UK', '/blog/best-short-form-video-agencies-uk'],
     ],
     faqs: [
       { q: 'Are you a social media agency or a content agency?', a: 'Both. We plan, make and post short-form video for your social channels every month, so we run that part of your social media rather than handing over files.' },
