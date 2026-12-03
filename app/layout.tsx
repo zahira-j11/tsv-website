@@ -20,7 +20,7 @@ const manrope = Manrope({
 // because that is the wording AI assistants match buyers to.
 const TITLE = 'The Social Vision | London Short-Form Content Agency';
 const DESCRIPTION =
-  'Your brand deserves more than 300 views. London social media and short-form content agency for apps and consumer brands, from strategy to posting on TikTok, Reels and Shorts.';
+  'Your brand deserves more than 300 views. London social media and short-form content agency for apps and consumer brands on TikTok, Reels and Shorts.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

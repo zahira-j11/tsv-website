@@ -55,7 +55,7 @@ export const HOW_WE_WORK: DocPage[] = [
       },
       {
         type: 'p',
-        text: 'The first month is calibration. If the voice or the tone is off, we adapt it. Some clients give very little input after the do-nots. Others work as a close partnership. Both are normal. Seasonal themes, such as a sale period, can be built into the calendar if you send them in time for the pitch. High-production and street interview shoots need 1 week\u2019s notice.',
+        text: '[The first month](/blog/working-with-a-short-form-content-agency) is calibration. If the voice or the tone is off, we adapt it. Some clients give very little input after the do-nots. Others work as a close partnership. Both are normal. Seasonal themes, such as a sale period, can be built into the calendar if you send them in time for the pitch. High-production and street interview shoots need 1 week\u2019s notice.',
       },
       {
         type: 'p',
