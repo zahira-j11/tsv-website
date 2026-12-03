@@ -174,7 +174,7 @@ export const GUIDES: DocPage[] = [
     section: 'guides',
     navLabel: 'Plan a street interview',
     title: 'How do you plan a street interview?',
-    seoTitle: 'How to plan a street interview shoot | The Social Vision',
+    seoTitle: 'How to do a street interview: questions, location, presenter',
     description:
       'We write the questions, cast a presenter you can approve, and choose the location for the people you want to hear from. We speak to more people than we use.',
     schema: 'HowTo',
