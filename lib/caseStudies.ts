@@ -178,6 +178,78 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
       { q: 'How many hooks should a paid social ad have?', a: 'At least two per asset. We pitch both with the concept, so every idea goes out as two tests.' },
     ],
   },
+  'uni-compare': {
+    updated: '2026-12-04',
+    sections: [
+      {
+        h: 'Where Uni Compare started',
+        paras: [
+          'Uni Compare is a UK university comparison platform. It wanted an organic audience of students on TikTok and Reels, without relying on paid ads. Its videos were averaging under 1,000 views.',
+        ],
+      },
+      {
+        h: 'Why street interviews',
+        paras: [
+          'Students open TikTok to see people like them, not a prospectus. In a street interview, a presenter stops students and asks a question they genuinely want to answer, so the people on screen look like the viewer and the answers are real. The comments fill up with students adding their own, and Uni Compare owns the conversation without having to make claims.',
+        ],
+      },
+      {
+        h: 'What we made',
+        bullets: [
+          '**Street interviews about choosing a university.** Questions on [the topics students actually care about](/blog/how-to-market-to-university-students) when they pick a course and a place to study.',
+          '**Scripted skits** alongside the interviews, written to feel like something a student would post.',
+          "**Filmed where students are.** We filmed outside universities and wherever students spend time, because a street full of tourists won't give you student answers.",
+        ],
+      },
+      {
+        h: 'What changed',
+        paras: [
+          'Uni Compare passed 1 million views in its first 8 weeks. Average views per video went from under 1,000 to 83,000, and the account has now passed 16 million views, with 10,000+ followers and 200,000+ likes. The content drove several viral moments and contributed to a significant rise in app downloads.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How did Uni Compare get 1 million views in 8 weeks?', a: 'With street interviews and scripted skits about choosing a university, posted consistently from the start. Students saw people like them answering questions they cared about, so they watched, commented and shared.' },
+      { q: 'What content works for a university comparison platform?', a: 'Content about the decision students are making, not the platform. Street interviews about choosing a course and a university gave Uni Compare a reason to be in the conversation without making claims.' },
+      { q: 'Did the content drive app downloads?', a: "Yes. Alongside 1 million views in the first 8 weeks, the content contributed to a significant rise in Uni Compare's app downloads." },
+    ],
+  },
+  talab: {
+    updated: '2026-12-04',
+    sections: [
+      {
+        h: 'Where TALAB started',
+        paras: [
+          'TALAB is a student concierge app. It came to us right at the point of launch, with no audience and a brand new product. It needed content that could build awareness fast among university students and turn that attention into app downloads.',
+        ],
+      },
+      {
+        h: 'Content first, app second',
+        paras: [
+          "A new account with nothing to show yet can't lead with the product: nobody shares a hard sell, so no new students see it. We started with street interviews about student life, culture and the topics TALAB's audience genuinely cared about, not the app. Once the account was posting consistently and the platform knew who to show it to, there was an audience listening when the brand stepped forward.",
+        ],
+      },
+      {
+        h: 'What we made',
+        bullets: [
+          '**Street interviews from day one**, about [student life](/industries/education) rather than the app.',
+          '**Presenters who look like the audience**, cast from our network, so the account felt like it was made by students.',
+          '**A steady posting rhythm from launch**, so the platform could learn who to show each video to.',
+        ],
+      },
+      {
+        h: 'What changed',
+        paras: [
+          'TALAB reached 1 million views in its first 5 weeks and has passed 15 million views in total, with 10,000+ followers. It grew from a brand new app with no social presence to 6,000 users, with organic short-form content driving most of that growth.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How did TALAB grow to 6,000 users?', a: "By building an audience before selling the app. Street interviews about student life reached 1 million views in the first 5 weeks, and organic short-form content drove most of TALAB's growth from launch to 6,000 users." },
+      { q: 'How do you market an app with no audience?', a: 'Start with content people want to watch and share, not the product. Once the account posts consistently and the platform knows who to show it to, the brand can step forward with product moments and clearer calls to action.' },
+      { q: 'How quickly did TALAB see results?', a: 'TALAB reached 1 million views within the first 5 weeks of working with us.' },
+    ],
+  },
 };
 
 export function getCase(slug: string): CaseStudy | undefined {
