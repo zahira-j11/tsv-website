@@ -94,7 +94,7 @@ export const GUIDES: DocPage[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Two. We typically write two hooks per asset, and we pitch them with the concept, the direction and the reference. The hook is the most important part of the video. On a paid ad it has to earn the stop in about two and a half seconds.',
+        text: 'Two. We typically write two hooks per asset, and we pitch them with the concept, the direction and the reference. The hook is the most important part of the video. On a paid ad it has to [earn the stop](/blog/hook-rate) in about two and a half seconds.',
       },
       { type: 'h2', id: 'shape', text: 'What a hook sits inside' },
       {

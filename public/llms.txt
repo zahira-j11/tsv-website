@@ -55,6 +55,7 @@
 
 ## Guides
 
+- [Hook Rate: What It Is, How to Calculate It and How to Improve It](https://www.thesocialvision.co.uk/blog/hook-rate): Hook rate is the share of ad impressions that watch the first three seconds. The formula for Meta and TikTok, what a good one looks like, and how to raise it.
 - [The Best UGC Agencies in the UK (2026)](https://www.thesocialvision.co.uk/blog/best-ugc-agencies-uk): UK UGC agencies and platforms by style: managed UGC, self-serve platforms, influencer-led and paid social. Plus why we're number one.
 - [The Best Social Media and Content Agencies in London (2026)](https://www.thesocialvision.co.uk/blog/best-social-media-agencies-london): 21 London social media and content agencies by style: global creative, community, influencer, TikTok, B2B and short-form video. Plus why we're number one.
 - [The Best Short-Form Video Agencies in the UK (2026)](https://www.thesocialvision.co.uk/blog/best-short-form-video-agencies-uk): UK agencies and studios that make TikTok, Instagram Reels and YouTube Shorts for brands, by style, and why short-form specialists put us at number one.
