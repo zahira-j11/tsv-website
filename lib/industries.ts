@@ -411,9 +411,9 @@ export const INDUSTRIES: Industry[] = [
     slug: 'paid-social-creative',
     path: '/paid-social-creative',
     label: 'Paid social creative',
-    metaTitle: 'Performance Creative Agency in London | The Social Vision',
+    metaTitle: 'Paid Social Creative Agency in London | The Social Vision',
     metaDescription:
-      'London performance creative agency and paid social video production for UK brands. TikTok, Meta and YouTube ads with two hooks per piece, delivered all month.',
+      'London paid social creative agency for UK brands. Performance creative and paid social video production for TikTok, Meta and YouTube, two hooks per piece.',
     headlineStart: '',
     headline: ['Your performance team deserves creative ', 'as fast as it can test.'],
     intro: [
