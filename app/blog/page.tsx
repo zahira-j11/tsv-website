@@ -54,7 +54,7 @@ function PostCard({ post }: { post: Post }) {
       className="blog-card">
       {post.coverImage && (
         <div style={{ width: '100%', height: 180, overflow: 'hidden', flexShrink: 0 }}>
-          <img src={post.coverImage} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={post.coverImage} alt={post.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
       )}
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: 28 }}>
@@ -70,7 +70,7 @@ function PostCard({ post }: { post: Post }) {
       </p>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 16, borderTop: `1px solid ${BR}` }}>
         <div style={{ width: 28, height: 28, borderRadius: '50%', overflow: 'hidden', background: P, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: WH, flexShrink: 0 }}>
-          {author.avatar ? <img src={author.avatar} alt={author.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 58%' }} /> : author.name.charAt(0)}
+          {author.avatar ? <img src={author.avatar} alt={author.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 58%' }} /> : author.name.charAt(0)}
         </div>
         <div>
           <p style={{ fontSize: 13, fontWeight: 600, color: PD, margin: 0 }}>{author.name}</p>
@@ -158,7 +158,7 @@ export default function BlogIndex() {
             style={{ display: 'block', background: WH, border: `1px solid ${BR}`, borderRadius: 24, overflow: 'hidden', textDecoration: 'none', transition: 'box-shadow 200ms' }}>
             {featured.coverImage && (
               <div style={{ width: '100%', height: 220, overflow: 'hidden' }}>
-                <img src={featured.coverImage} alt={featured.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <img src={featured.coverImage} alt={featured.title} fetchPriority="high" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             )}
             <div style={{ padding: '40px 48px' }}>
