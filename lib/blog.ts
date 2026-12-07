@@ -112,10 +112,33 @@ export function getPostBySlug(slug: string): Post | null {
   return parsePost(slug);
 }
 
-export function getRelatedPosts(slug: string, category: Category, limit = 3): Post[] {
-  return getAllPosts()
-    .filter(p => p.slug !== slug && p.category === category)
-    .slice(0, limit);
+/**
+ * Related posts, scored by shared tags (+1 for the same category). Picks are
+ * made for every post at once, oldest first, and each pick makes a post a
+ * little less likely to be picked again, so older posts still get links
+ * instead of the newest three in a category taking them all.
+ */
+export function getRelatedPosts(slug: string, _category: Category, limit = 3): Post[] {
+  const posts = getAllPosts();
+  const used = new Map<string, number>();
+  const picks = new Map<string, Post[]>();
+  const oldestFirst = [...posts].sort((a, b) =>
+    a.publishedAt === b.publishedAt ? a.slug.localeCompare(b.slug) : a.publishedAt.localeCompare(b.publishedAt));
+  for (const post of oldestFirst) {
+    const score = (p: Post) =>
+      p.tags.filter(t => post.tags.includes(t)).length
+      + (p.category === post.category ? 1 : 0)
+      - 0.75 * (used.get(p.slug) ?? 0);
+    const chosen = posts
+      .filter(p => p.slug !== post.slug)
+      .map(p => ({ p, s: score(p) }))
+      .sort((a, b) => b.s - a.s || b.p.publishedAt.localeCompare(a.p.publishedAt) || b.p.slug.localeCompare(a.p.slug))
+      .slice(0, limit)
+      .map(x => x.p);
+    chosen.forEach(p => used.set(p.slug, (used.get(p.slug) ?? 0) + 1));
+    picks.set(post.slug, chosen);
+  }
+  return picks.get(slug) ?? [];
 }
 
 export function extractHeadings(content: string): { id: string; text: string; level: number }[] {
