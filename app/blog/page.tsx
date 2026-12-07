@@ -7,7 +7,7 @@ import { getAllPosts, CATEGORIES, AUTHORS, SITE_URL, ORG_ID, type Category, type
 export const metadata: Metadata = {
   title: 'Blog | The Social Vision',
   description:
-    'Strategy, case studies, and platform insights from the team behind 200M+ organic views. Short-form content thinking for brands that want to grow without ads.',
+    'Strategy, case studies, and platform insights from the team behind 500M+ organic views. Short-form content thinking for brands that want to grow without ads.',
   openGraph: {
     title: 'Blog | The Social Vision',
     description: 'Strategy, case studies, and platform insights from The Social Vision.',

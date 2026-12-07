@@ -30,7 +30,7 @@ export default function CookieBanner() {
 
   const choose = (v: 'granted' | 'denied') => { saveConsent(v); document.documentElement.classList.add(CONSENTED_CLASS); setOpen(false); };
   const btn: React.CSSProperties = {
-    flex: 1, padding: '11px 14px', borderRadius: 10, fontSize: 13, fontWeight: 700,
+    flex: 1, padding: '11px 14px', borderRadius: 100, fontSize: 13, fontWeight: 700,
     cursor: 'pointer', fontFamily: 'inherit',
   };
 

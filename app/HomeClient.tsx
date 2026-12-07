@@ -65,7 +65,7 @@ const FOOTER_COLUMNS: { title:string; links:FooterLink[] }[] = [
 ];
 
 // Shared box for the two hero buttons so they always match in size.
-const HERO_BTN: React.CSSProperties = { display:'inline-flex', alignItems:'center', justifyContent:'center', boxSizing:'border-box', height:46, minWidth:172, padding:'0 22px', fontSize:14, fontWeight:700, borderRadius:10 };
+const HERO_BTN: React.CSSProperties = { display:'inline-flex', alignItems:'center', justifyContent:'center', boxSizing:'border-box', height:46, minWidth:172, padding:'0 22px', fontSize:14, fontWeight:700, borderRadius:100 };
 
 // Modals render into <body>. Sections set `position:relative; z-index:1`,
 // which creates a stacking context that would otherwise trap a modal
@@ -159,9 +159,9 @@ function Phone({ phone, rotate = 0, scale = 1, cls = '', videoSrc, load = true }
 
 // ─── Data ──────────────────────────────────────────────────
 const STATS = [
-  { n:200, suffix:'M+', label:'Organic views',   c:P   },
-  { n:15,  suffix:'M+', label:'Likes',           c:MAG },
-  { n:2,   suffix:'k+', label:'Content pieces',  c:PD  },
+  { n:500, suffix:'M+', label:'Organic views',   c:P   },
+  { n:40,  suffix:'M+', label:'Likes',           c:MAG },
+  { n:5,   suffix:'k+', label:'Content pieces',  c:PD  },
 ];
 
 // Named so crawlers and screen readers know who the logos are.
@@ -185,7 +185,7 @@ const CLIENT_LOGOS = [
   { file:'20', name:'Simba' },
 ];
 
-const TICKER = ['TikTok','Instagram Reels','YouTube Shorts','Street Interviews','Creator-Led Organic','Organic Social Productions','Paid Social Productions','Remote Creator UGC','Organic Growth','Zero Ad Spend','300+ Creators','200M+ Views'];
+const TICKER = ['TikTok','Instagram Reels','YouTube Shorts','Street Interviews','Creator-Led Organic','Organic Social Productions','Paid Social Productions','Remote Creator UGC','Organic Growth','Zero Ad Spend','500+ Creators','500M+ Views'];
 
 // Default hall-of-fame cards shown when backend has no data yet
 const HOF_DEFAULTS = [
@@ -263,7 +263,7 @@ const HOW_WE_HELP = [
 
 const STEPS = [
   { n:'01', icon:'🎯', title:'Develop high-performing social concepts',  body:'We research, strategise, and create content frameworks designed for virality.',                    accent:P,         light:'rgba(124,1,255,0.07)'  },
-  { n:'02', icon:'🤝', title:'Activate creators from our network',        body:'We match the right creator to your brand from our vetted network of 300+ creators.',             accent:MAG,       light:'rgba(232,32,164,0.06)' },
+  { n:'02', icon:'🤝', title:'Activate creators from our network',        body:'We match the right creator to your brand from our vetted network of 500+ creators.',             accent:MAG,       light:'rgba(232,32,164,0.06)' },
   { n:'03', icon:'🎬', title:'Produce content brands can scale',          body:'Consistent, high-quality content delivered on time, every time.',                                 accent:'#027A3A', light:'rgba(8,246,131,0.09)'  },
 ];
 
@@ -306,7 +306,7 @@ const FAQS = [
   { q:'What results have you got?',                        a:"Habito reached 25M organic views in 8 months with zero ad spend. Uni Compare passed 1M views in its first 8 weeks. TALAB went from launch, with no audience, to 6,000 users. Each one is written up on our case studies page." },
   { q:'How is pricing structured?',                        a:"A monthly retainer, scoped to your goals, the formats you need and how much content you want each month, on a 3-month initial term. Strategy, creators, production, revisions and reporting are all included." },
   { q:'How quickly can we get started?',                   a:"First content goes live within 14–21 days of signing. Week 1 is strategy and creator matching. Week 2 is production. Week 3 is your first batch live." },
-  { q:'How does the creator network work?',                a:"We manage a vetted network of 300+ UK creators across a wide range of niches, styles, and platforms, all briefed to your brand guidelines. You don't manage them. We do." },
+  { q:'How does the creator network work?',                a:"We manage a vetted network of 500+ UK creators across a wide range of niches, styles, and platforms, all briefed to your brand guidelines. You don't manage them. We do." },
 ];
 
 const FAQ_SCHEMA = {
@@ -356,7 +356,7 @@ function useReveal() {
 // ─── Stat counter ─────────────────────────────────────────
 function StatCounter({ target, suffix, active, fmt }: { target:number; suffix:string; active:boolean; fmt?: (v:number)=>string }) {
   // The server renders the real total, so crawlers and AI fetchers that don't
-  // run scripts read "200M+" rather than "0M+". In the browser the total stays
+  // run scripts read "500M+" rather than "0M+". In the browser the total stays
   // hidden (see [data-count-pending] in globals.css) until the count-up starts.
   const [val, setVal] = useState(target);
   const [pending, setPending] = useState(true);
@@ -760,12 +760,12 @@ export default function MarketingPage() {
   };
   const inp: React.CSSProperties = { padding:'14px 18px', borderRadius:12, border:`1.5px solid ${BR}`, background:WH, color:PD, fontSize:14, outline:'none', width:'100%', boxSizing:'border-box', fontFamily:'inherit' };
   const ctaStyle = (filled: boolean): React.CSSProperties => ({
-    display:'block', textAlign:'center', padding:'16px', borderRadius:14, textDecoration:'none',
+    display:'block', textAlign:'center', padding:'16px', borderRadius:100, textDecoration:'none',
     background: filled ? P : 'transparent', color: filled ? '#fff' : PD,
     border: filled ? 'none' : `2px solid ${BR}`,
     ...DISP, fontSize:14, fontWeight:800, transition:'all 160ms',
   });
-  const btnP: React.CSSProperties = { display:'inline-block', background:`linear-gradient(135deg,${P},${PB})`, color:'#fff', fontSize:13, fontWeight:700, padding:'10px 20px', borderRadius:9, textDecoration:'none', cursor:'pointer', border:'none', fontFamily:'inherit' };
+  const btnP: React.CSSProperties = { display:'inline-block', background:`linear-gradient(135deg,${P},${PB})`, color:'#fff', fontSize:13, fontWeight:700, padding:'10px 20px', borderRadius:100, textDecoration:'none', cursor:'pointer', border:'none', fontFamily:'inherit' };
 
   return (
     <div style={{ background:BG }}>
@@ -901,10 +901,10 @@ export default function MarketingPage() {
         <div ref={statsRef} style={{ position:'absolute', bottom:0, left:0, right:0, borderTop:'1px solid rgba(255,255,255,0.08)', background:PD }}>
           <div className="mkt-stats-row" style={{ maxWidth:1200, margin:'0 auto', padding:'22px 28px', display:'flex', justifyContent:'space-around', flexWrap:'wrap', gap:12 }}>
             {([
-              { n:200,  suffix:'M+', label:'Organic views',  c:YEL  },
-              { n:15,   suffix:'M+', label:'Likes',          c:MAG  },
-              { n:300,  suffix:'+',  label:'Creators',       c:GRN  },
-              { n:3000, suffix:'+',  label:'Content pieces', c:WH },
+              { n:500,  suffix:'M+', label:'Organic views',  c:YEL  },
+              { n:40,   suffix:'M+', label:'Likes',          c:MAG  },
+              { n:500,  suffix:'+',  label:'Creators',       c:GRN  },
+              { n:5000, suffix:'+',  label:'Content pieces', c:WH },
             ] as {n:number;suffix:string;label:string;c:string;fmt?:(v:number)=>string}[]).map((s,i)=>(
               <div key={i} style={{ textAlign:'center' }}>
                 <div className="mkt-stat-num" style={{ ...DISP, fontSize:'clamp(30px,3.4vw,48px)', fontWeight:800, color:s.c, letterSpacing:'-.05em', lineHeight:1 }}>
@@ -1043,7 +1043,7 @@ export default function MarketingPage() {
           <div data-reveal style={{ marginBottom:72 }}>
             <span style={{ display:'inline-block', background:'rgba(8,246,131,0.22)', color:GRN, fontSize:10, fontWeight:800, letterSpacing:'.1em', textTransform:'uppercase', padding:'5px 18px', borderRadius:20, marginBottom:18 }}>How it works</span>
             <h2 style={{ ...DISP, fontSize:'clamp(32px,4.2vw,62px)', fontWeight:800, letterSpacing:'-.055em', color:WH, lineHeight:1.05 }}>Never <em style={{ fontStyle:'italic' }} className="mkt-gradient-text">agonise</em> over who’s going to be <em style={{ fontStyle:'italic' }} className="mkt-gradient-text">on camera</em> again</h2>
-            <p style={{ fontSize:17, color:'rgba(255,253,237,0.52)', lineHeight:1.8, fontWeight:400, marginTop:18, maxWidth:640 }}>We activate our 300+ creator network and put the right people in front of the camera for you.</p>
+            <p style={{ fontSize:17, color:'rgba(255,253,237,0.52)', lineHeight:1.8, fontWeight:400, marginTop:18, maxWidth:640 }}>We activate our 500+ creator network and put the right people in front of the camera for you.</p>
           </div>
           <div className="mkt-process-grid" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:64, alignItems:'start' }}>
             {/* Steps */}
@@ -1115,7 +1115,7 @@ export default function MarketingPage() {
                     </div>
                   ))}
                 </div>
-                <a href={BOOK_CALL_HREF} onClick={e=>{ e.preventDefault(); bookCall(`pricing_${plan.name.toLowerCase().replace(/\s+/g,'_')}`); }} style={{ display:'block', textAlign:'center', padding:'17px', borderRadius:14, textDecoration:'none', background:plan.hero?YEL:P, color:plan.hero?PD:'#fff', ...DISP, fontSize:14, fontWeight:800, transition:'all 160ms' }}
+                <a href={BOOK_CALL_HREF} onClick={e=>{ e.preventDefault(); bookCall(`pricing_${plan.name.toLowerCase().replace(/\s+/g,'_')}`); }} style={{ display:'block', textAlign:'center', padding:'17px', borderRadius:100, textDecoration:'none', background:plan.hero?YEL:P, color:plan.hero?PD:'#fff', ...DISP, fontSize:14, fontWeight:800, transition:'all 160ms' }}
                   onMouseEnter={e=>{ (e.currentTarget as HTMLElement).style.opacity='.88'; (e.currentTarget as HTMLElement).style.transform='translateY(-1px)'; }}
                   onMouseLeave={e=>{ (e.currentTarget as HTMLElement).style.opacity='1'; (e.currentTarget as HTMLElement).style.transform='none'; }}>
                   {plan.cta}

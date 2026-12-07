@@ -25,9 +25,9 @@ export const metadata: Metadata = {
 };
 
 const FACTS = [
-  { val: '200M+', label: 'Organic views' },
-  { val: '300+',  label: 'Vetted UK creators' },
-  { val: '3,000+', label: 'Content pieces' },
+  { val: '500M+', label: 'Organic views' },
+  { val: '500+',  label: 'Vetted UK creators' },
+  { val: '5,000+', label: 'Content pieces' },
   { val: '14–21 days', label: 'From signing to first content live' },
 ];
 

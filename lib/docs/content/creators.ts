@@ -8,13 +8,13 @@ export const CREATORS: DocPage[] = [
     title: 'How do you find and cast UGC creators?',
     seoTitle: 'How we cast UGC creators in the UK | The Social Vision',
     description:
-      'We cast from a network of 300+ real people across the UK. You approve who is on screen, from a surplus of options, before we film.',
+      'We cast from a network of 500+ real people across the UK. You approve who is on screen, from a surplus of options, before we film.',
     schema: 'Article',
     related: { href: '/case-studies/talab', label: 'TALAB case study' },
     blocks: [
       {
         type: 'p',
-        text: 'We cast from a network of 300+ creators across the UK. They are [real people, not AI](/blog/ai-generated-video-tiktok), across ages, accents and backgrounds. You approve who is on screen before we film. We put forward more options than you need, including profiles and a self-tape, so the choice is yours rather than a single name.',
+        text: 'We cast from a network of 500+ creators across the UK. They are [real people, not AI](/blog/ai-generated-video-tiktok), across ages, accents and backgrounds. You approve who is on screen before we film. We put forward more options than you need, including profiles and a self-tape, so the choice is yours rather than a single name.',
       },
       { type: 'h2', id: 'roster', text: 'A roster, not a one-off search' },
       {

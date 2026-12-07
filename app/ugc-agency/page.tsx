@@ -30,7 +30,7 @@ const body: React.CSSProperties = { fontSize: 16.5, lineHeight: 1.8, color: MU, 
 const FAQS = [
   {
     q: 'What is a UGC agency?',
-    a: 'A UGC agency makes creator video that feels like a person rather than a brand advert. The Social Vision writes the briefs, casts from a UK network of 300+ real people, and edits in-house.',
+    a: 'A UGC agency makes creator video that feels like a person rather than a brand advert. The Social Vision writes the briefs, casts from a UK network of 500+ real people, and edits in-house.',
   },
   {
     q: 'How much does a UGC agency cost in the UK?',
@@ -162,7 +162,7 @@ export default function UgcAgencyPage() {
               UGC Agency UK, <span className="mkt-gradient-text">based in London</span>
             </h1>
             <p style={{ ...body, fontSize: 18 }}>
-              The Social Vision is a UGC agency in the UK, based in London. We plan the concepts, cast real creators from a network of 300+, and edit the videos in-house for TikTok, Instagram and YouTube. You approve the concepts and the casting, then you approve the final video. We do not run your ad spend.
+              The Social Vision is a UGC agency in the UK, based in London. We plan the concepts, cast real creators from a network of 500+, and edit the videos in-house for TikTok, Instagram and YouTube. You approve the concepts and the casting, then you approve the final video. We do not run your ad spend.
             </p>
             <p style={body}>
               UGC here means lower-fi creator video, the kind that feels made by a person rather than a brand. We make UGC and short-form content with our creators. We don&rsquo;t run influencer marketing or influencer campaigns. The longer explanation is on <a href="/docs/formats/ugc">what UGC is</a>.
@@ -223,7 +223,7 @@ export default function UgcAgencyPage() {
           <section style={{ marginBottom: 56 }}>
             <h2 style={h2}>How we pick creators</h2>
             <p style={body}>
-              We cast from 300+ creators across the UK. They&rsquo;re <a href="/blog/ai-generated-video-tiktok">real people, not AI</a>, across ages, accents and backgrounds. For an ongoing brand we build a roster you&rsquo;ve already approved, often 10 to 30 creators, so a new idea doesn&rsquo;t start casting from zero. When a script needs a particular dynamic, such as a couple or two colleagues, we cast for that. We work in English only.
+              We cast from 500+ creators across the UK. They&rsquo;re <a href="/blog/ai-generated-video-tiktok">real people, not AI</a>, across ages, accents and backgrounds. For an ongoing brand we build a roster you&rsquo;ve already approved, often 10 to 30 creators, so a new idea doesn&rsquo;t start casting from zero. When a script needs a particular dynamic, such as a couple or two colleagues, we cast for that. We work in English only.
             </p>
           </section>
 

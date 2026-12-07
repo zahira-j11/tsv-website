@@ -66,7 +66,7 @@ export const FAQ: DocPage[] = [
           },
           {
             q: 'Are they real people or AI?',
-            a: 'Real people, from a network of 300+ creators.',
+            a: 'Real people, from a network of 500+ creators.',
           },
           {
             q: 'Do you write the scripts?',

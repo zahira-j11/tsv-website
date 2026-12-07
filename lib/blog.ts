@@ -42,7 +42,7 @@ export const AUTHORS: Record<string, Author> = {
   zahira: {
     name: 'Zahira Jaigirdar',
     role: 'Founder & Creative Director',
-    bio: 'Zahira founded The Social Vision to help brands build real audiences through short-form content. She has overseen campaigns generating over 200M views across TikTok, Instagram Reels, and YouTube Shorts.',
+    bio: 'Zahira founded The Social Vision to help brands build real audiences through short-form content. She has overseen campaigns generating over 500M views across TikTok, Instagram Reels, and YouTube Shorts.',
     avatar: '/authors/zahira.jpg',
     sameAs: ['https://www.linkedin.com/in/zahirajaigirdar/'],
   },
