@@ -197,7 +197,7 @@ export default async function PostPage({ params }: Props) {
 
               {post.coverImage && (
                 <div style={{ marginBottom: 40, borderRadius: 16, overflow: 'hidden' }}>
-                  <img src={post.coverImage} alt={post.title} style={{ width: '100%', height: 420, objectFit: 'cover', display: 'block' }} />
+                  <img src={post.coverImage} alt={post.title} fetchPriority="high" style={{ width: '100%', height: 420, objectFit: 'cover', display: 'block' }} />
                 </div>
               )}
 
