@@ -56,7 +56,7 @@ export const CREATORS: DocPage[] = [
     section: 'creators',
     navLabel: 'Usage rights',
     title: 'What usage rights do you get?',
-    seoTitle: 'UGC usage rights | The Social Vision',
+    seoTitle: 'UGC usage rights: what’s included | The Social Vision',
     description:
       'Perpetual usage rights, including ads from your brand account. Spark Ads, whitelisting and partnership ads need the creator’s written authorisation.',
     schema: 'Article',
@@ -66,12 +66,63 @@ export const CREATORS: DocPage[] = [
         type: 'p',
         text: 'The content we make includes perpetual usage rights. That comes with the work, and it covers paid use from your own brand account: you can put ad spend behind any of it. Creator-handle Spark Ads, whitelisting and partnership ads are different, because the ad runs under the creator’s name. Those need a separate written agreement and creator authorisation. What the fee covers is on [what’s included](/docs/reference/pricing).',
       },
+      { type: 'h2', id: 'what-they-mean', text: 'What usage rights mean in UGC' },
+      {
+        type: 'p',
+        text: 'Usage rights decide where you can use a video, for how long, and whether it can run as an ad. In UGC they are the part of the deal that varies most. Many creators and platforms license content for a fixed period, such as 30, 90 or 365 days, and charge extra for paid use or for each extra channel. Ours are perpetual and include paid use from your own account, so there is nothing to renew.',
+      },
+      { type: 'h2', id: 'organic-and-paid', text: 'Organic use and paid use' },
+      {
+        type: 'ul',
+        items: [
+          '**Organic:** posting the video on your brand channels, on TikTok, Instagram, YouTube or anywhere else you post. Covered.',
+          '**Paid from your account:** running the video as an ad from your own brand account, on Meta, TikTok or YouTube. Covered. You can put ad spend behind any of it.',
+          '**Boosting your own post:** a Spark Ad that boosts a post on your brand’s TikTok account. Covered, and the creator doesn’t need to sign anything.',
+        ],
+      },
+      { type: 'h2', id: 'creator-agreement', text: 'When the creator has to agree' },
+      {
+        type: 'p',
+        text: 'Creator-handle Spark Ads on TikTok, partnership ads on Meta, and whitelisting all run the ad under the creator’s name. Because the creator’s name is on it, these need a separate written agreement and the creator’s authorisation. More on [Spark Ads and partnership ads](/docs/partnership-ads).',
+      },
+      { type: 'h2', id: 'street-interviews', text: 'Street interviews and people filmed in public' },
+      {
+        type: 'p',
+        text: 'The same rights cover every format, including street interviews with members of the public. Everyone who appears agrees on camera before anything is used. How that works is on [consent](/docs/consent).',
+      },
+      { type: 'h2', id: 'questions-to-ask', text: 'Questions to ask any UGC agency about rights' },
+      {
+        type: 'ul',
+        items: [
+          'How long can we use the content?',
+          'Does that include paid use, and from whose account?',
+          'What needs the creator’s sign-off: Spark Ads, partnership ads, whitelisting?',
+          'Does it cover every format, including people filmed in public?',
+          'What happens to the rights if we stop working together?',
+        ],
+      },
       {
         type: 'faq',
         items: [
           {
             q: 'What usage rights are included?',
             a: 'The content we make comes with perpetual usage rights, including paid use from your own brand account, so you can put ad spend behind any of it. Creator-handle Spark Ads, whitelisting and partnership ads run under the creator’s name, so they need a separate written agreement and creator authorisation.',
+          },
+          {
+            q: 'Can we run the videos as ads?',
+            a: 'Yes. You can put ad spend behind any of the content from your own brand account, on any platform.',
+          },
+          {
+            q: 'Do we need the creator’s permission for Spark Ads?',
+            a: 'Only for creator-handle Spark Ads, where the ad runs under the creator’s name. Boosting a post on your own brand account doesn’t need the creator’s sign-off.',
+          },
+          {
+            q: 'Do usage rights cover street interviews?',
+            a: 'Yes. The same perpetual rights cover every format, including street interviews with members of the public.',
+          },
+          {
+            q: 'Do we keep the rights if we stop working together?',
+            a: 'Yes. The rights are perpetual, so content made during the retainer stays yours to use after it ends.',
           },
         ],
       },
@@ -84,20 +135,24 @@ export const CREATORS: DocPage[] = [
     title: 'How do street interviews get consent?',
     seoTitle: 'Street interview consent | The Social Vision',
     description:
-      'People who appear need to agree before a video is used. Consent is handled depending on the situation.',
+      'Everyone in a street interview agrees on camera before a video is used. The presenter reads a consent line, and anyone who says no is never used.',
     schema: 'Article',
     related: { href: '/street-interviews', label: 'Street interviews' },
     blocks: [
       {
         type: 'p',
-        text: 'Anyone who appears in a street interview needs to agree to the video being used. Consent is handled depending on the situation. How a shoot is planned is on [how to plan a street interview](/docs/street-interview-planning).',
+        text: 'Anyone who appears in a street interview has to agree to the video being used. Every time we stop someone, the presenter reads out a set line asking for their consent to be filmed and posted on social media, and we record their answer on camera. Anyone who says no doesn’t appear in anything. How a shoot is planned is on [how to plan a street interview](/docs/street-interview-planning), and what happens on the day is in [how a street interview shoot works](/blog/how-a-street-interview-shoot-works).',
       },
       {
         type: 'faq',
         items: [
           {
             q: 'Do people need to consent to be in a street interview?',
-            a: 'Yes. Consent is handled depending on the situation.',
+            a: 'Yes. The presenter reads a consent line to every person and we record their answer on camera. Anyone who declines isn’t used.',
+          },
+          {
+            q: 'Are street interview videos covered by usage rights?',
+            a: 'Yes. Once someone has agreed on camera, the video is covered by the same perpetual usage rights as everything else we make, including paid use from your brand account.',
           },
         ],
       },

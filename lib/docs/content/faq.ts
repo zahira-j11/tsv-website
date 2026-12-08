@@ -118,7 +118,7 @@ export const FAQ: DocPage[] = [
           },
           {
             q: 'How do street interviews get consent?',
-            a: 'Consent is handled depending on the situation. See [consent](/docs/consent).',
+            a: 'The presenter reads a consent line to every person and we record their answer on camera. Anyone who declines isn’t used. See [consent](/docs/consent).',
           },
           {
             q: 'Should we put our logo on the videos?',

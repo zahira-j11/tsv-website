@@ -195,7 +195,7 @@ export const GUIDES: DocPage[] = [
       },
       {
         type: 'p',
-        text: 'The format page is [street interviews](/docs/formats/street-interviews), and the service page is [street interviews in London](/street-interviews). A shoot of this kind needs 1 week\u2019s notice, which is noted on [how a retainer runs](/docs/how-we-work). Consent is handled depending on the situation, on [consent](/docs/consent). Uni Compare\u2019s first 8 weeks are the [public write-up](/case-studies/uni-compare).',
+        text: 'The format page is [street interviews](/docs/formats/street-interviews), and the service page is [street interviews in London](/street-interviews). A shoot of this kind needs 1 week\u2019s notice, which is noted on [how a retainer runs](/docs/how-we-work). How consent works is on [consent](/docs/consent). Uni Compare\u2019s first 8 weeks are the [public write-up](/case-studies/uni-compare).',
       },
       {
         type: 'faq',
