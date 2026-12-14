@@ -9,7 +9,7 @@ import type { Block, DocPage, DocSection, Faq, SectionId } from './types';
 
 /** When the docs went live and last changed (schema dates and sitemap). Bump DOCS_UPDATED on content changes. */
 export const DOCS_PUBLISHED = '2026-10-23';
-export const DOCS_UPDATED = '2026-12-08';
+export const DOCS_UPDATED = '2026-12-14';
 
 export const SECTIONS: DocSection[] = [
   { id: 'start', label: 'Get started' },
