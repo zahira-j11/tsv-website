@@ -66,9 +66,9 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: 'fintech',
     label: 'Fintech and financial services',
-    metaTitle: 'Short-Form Content Agency for Fintech and Financial Services',
+    metaTitle: 'Fintech Marketing Agency in London for Social Video',
     metaDescription:
-      'London fintech social media agency: organic TikTok, Reels and Shorts plus paid creative for fintech apps and mortgage brands, with compliance sign-off.',
+      'London fintech marketing and video agency: organic TikTok, Reels and Shorts plus paid creative for fintech apps and mortgage brands, with compliance sign-off.',
     headlineStart: 'Your fintech brand deserves',
     intro: [
       "Finance is one of the hardest categories to make work on social. People don't wake up wanting to watch a video about mortgages or savings accounts. Every line has to get past compliance. And most financial brands end up posting [polished, careful content](/blog/lo-fi-vs-high-production-video) that nobody stops for.",
@@ -475,6 +475,7 @@ export const INDUSTRIES: Industry[] = [
       ['What is a hi-fi ad?', '/docs/formats/hi-fi-ads'],
       ['How many hooks should an ad have?', '/docs/ugc-hooks'],
       ['How we test paid creative', '/docs/testing-paid-creative'],
+      ['The best paid social agencies in the UK', '/blog/best-paid-social-creative-agencies-uk'],
       ['How often to refresh paid creative', '/blog/paid-social-creative-refresh'],
       ['UGC ads that don’t look like ads', '/blog/ugc-ads-that-dont-look-like-ads'],
       ['Usage rights', '/docs/ugc-usage-rights'],
@@ -502,7 +503,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'social-media-agency-london',
     path: '/social-media-agency-london',
     label: 'London social media agency',
-    metaTitle: 'Social Media Agency in London | The Social Vision',
+    metaTitle: 'Social Media and Content Agency in London | The Social Vision',
     metaDescription:
       'London social media and content agency for in-house brand teams. We plan, cast, film, edit and post TikTok, Reels and Shorts, organic and paid, every month.',
     headlineStart: '',

@@ -213,7 +213,7 @@ export const GUIDES: DocPage[] = [
     section: 'guides',
     navLabel: 'Test paid creative',
     title: 'How do you test paid social creative?',
-    seoTitle: 'Ad creative fatigue: how to test UGC ads | The Social Vision',
+    seoTitle: 'Paid social creative testing for UGC ads | The Social Vision',
     description:
       'The first three months are for testing. Each paid asset has two hooks, and we judge a format after it has run, not after one post.',
     schema: 'Article',

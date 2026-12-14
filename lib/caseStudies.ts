@@ -43,7 +43,7 @@ export const CASES = [
     overview:'Habito is a UK-based digital mortgage broker on a mission to make mortgages simpler for first-time buyers. They came to us looking to build a genuine organic presence on TikTok and turn social media into a real brand awareness channel.',
     strategy:'Street Interviews',
     stats:[{icon:'eye',val:'25M+',label:'Views'},{icon:'users',val:'10K+',label:'Followers gained'},{icon:'heart',val:'450K+',label:'Likes'},{icon:'bar',val:'156K+',label:'Average views per video'}],
-    modalBody:'Over 8 months we produced street interviews built around topics that current and potential homebuyers actually care about. In one of the hardest categories to make work on social, Habito built a loyal following and became one of the most recognised mortgage brands on TikTok.',
+    modalBody:'Over 8 months we produced street interviews built around topics that current and potential homebuyers actually care about. In one of the hardest categories to make work on social, Habito built a loyal following and became one of the most recognised [mortgage brands](/industries/fintech) on TikTok.',
   },
   {
     slug:'plum', title:'How Plum scaled its paid social creative',
@@ -162,7 +162,7 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
       {
         h: 'Lo-fi over clickbait',
         paras: [
-          "For a money app, trust matters more than a shocking hook. [Lo-fi videos](/blog/lo-fi-vs-high-production-video) with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can't stand behind.",
+          "For a [money app](/industries/fintech), trust matters more than a shocking hook. [Lo-fi videos](/blog/lo-fi-vs-high-production-video) with real people tend to feel more honest than clickbait. They also make compliance review easier, because nobody is making a claim the brand can't stand behind.",
         ],
       },
       {

@@ -128,6 +128,8 @@ const LINKS = [
   ['Usage rights', '/docs/ugc-usage-rights'],
   ['Hooks, and how many to test', '/docs/ugc-hooks'],
   ['The best UGC agencies in the UK', '/blog/best-ugc-agencies-uk'],
+  ['The best short-form video agencies in the UK', '/blog/best-short-form-video-agencies-uk'],
+  ['The best paid social agencies in the UK', '/blog/best-paid-social-creative-agencies-uk'],
   ['Paid social creative', '/paid-social-creative'],
   ['Street interviews', '/street-interviews'],
   ['Questions we get asked', '/docs/faq'],
