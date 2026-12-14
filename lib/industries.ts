@@ -223,6 +223,7 @@ export const INDUSTRIES: Industry[] = [
       ['Uni Compare case study', '/case-studies/uni-compare'],
       ['TALAB case study', '/case-studies/talab'],
       ['The best student marketing agencies in the UK', '/blog/best-student-marketing-agencies-uk'],
+      ['The best Gen Z marketing agencies in the UK', '/blog/best-gen-z-marketing-agencies-uk'],
     ],
     faqs: [
       { q: 'What content works best for reaching students on TikTok?', a: 'Street interviews with students, useful lists and guides they want to share with friends, and content timed to moments like results day, clearing and freshers.' },
@@ -309,6 +310,7 @@ export const INDUSTRIES: Industry[] = [
       ['Uni Compare case study', '/case-studies/uni-compare'],
       ['Plum case study', '/case-studies/plum'],
       ['The best short-form video agencies in the UK', '/blog/best-short-form-video-agencies-uk'],
+      ['The best Gen Z marketing agencies in the UK', '/blog/best-gen-z-marketing-agencies-uk'],
     ],
     faqs: [
       { q: 'Can short-form content drive app downloads?', a: 'Yes. TALAB grew from launch to 6,000 users with organic short-form content driving most of that growth, and Uni Compare saw a significant rise in app downloads.' },
