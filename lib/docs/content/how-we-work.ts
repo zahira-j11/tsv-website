@@ -141,7 +141,7 @@ export const HOW_WE_WORK: DocPage[] = [
       },
       {
         type: 'p',
-        text: 'Street interviews are one way to stay inside those lines, because the video is people answering a question rather than the brand reading a claim. Habito’s street interviews are written up as a [case study](/case-studies/habito). Plum is the paid example: [Paid Social Productions](/paid-social-creative) and [Remote Creator UGC](/ugc-agency), on the [Plum case study](/case-studies/plum). Finance work is also on [fintech](/industries/fintech).',
+        text: 'Street interviews are one way to stay inside those lines, because the video is people answering a question rather than the brand reading a claim. Habito’s street interviews are written up as a [case study](/case-studies/habito). Plum is the paid example: [Paid Social Productions](/paid-social-creative) and [Remote Creator UGC](/ugc-agency), on the [Plum case study](/case-studies/plum). Finance work is also on [fintech](/industries/fintech), and other UK agencies that work with regulated brands are in [the best fintech marketing agencies in the UK](/blog/best-fintech-social-media-agencies-uk).',
       },
       {
         type: 'faq',

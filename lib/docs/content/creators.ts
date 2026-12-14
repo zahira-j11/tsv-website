@@ -102,6 +102,10 @@ export const CREATORS: DocPage[] = [
         ],
       },
       {
+        type: 'p',
+        text: 'If you are still comparing agencies, [the best UGC agencies in the UK](/blog/best-ugc-agencies-uk) sets out who does what.',
+      },
+      {
         type: 'faq',
         items: [
           {
