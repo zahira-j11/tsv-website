@@ -409,6 +409,9 @@ body::before {
 @media (min-width: 769px) and (max-width: 980px) {
   .mkt-nav-tablet-hide { display: none !important; }
   .mkt-nav-links       { gap: 20px !important; }
+  /* Footer: brand block on its own row, the four link columns below it. */
+  .mkt-footer-grid  { grid-template-columns: repeat(4, 1fr) !important; }
+  .mkt-footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 768px) {

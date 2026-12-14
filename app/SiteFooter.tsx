@@ -6,8 +6,8 @@ import CookieSettingsLink from './privacy/CookieSettingsLink';
  * app/HomeClient.tsx: same columns, links and mkt-footer classes. Section
  * links point back at the homepage anchors.
  *
- * Besides navigation, it is how /about, the industry pages and the service
- * pages get linked from every page, so search engines see them as central.
+ * Besides navigation, it is how /about, the industry pages, the service
+ * pages and the agency guide lists get linked from every page, so search engines see them as central.
  * If the homepage footer changes, change this too.
  */
 
@@ -43,6 +43,15 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'UGC agency', href: '/ugc-agency' },
     { label: 'Pricing', href: '/#pricing' },
   ]},
+  { title: 'Agency guides', links: [
+    { label: 'Best UGC agencies', href: '/blog/best-ugc-agencies-uk' },
+    { label: 'London social media agencies', href: '/blog/best-social-media-agencies-london' },
+    { label: 'Fintech marketing agencies', href: '/blog/best-fintech-social-media-agencies-uk' },
+    { label: 'Paid social agencies', href: '/blog/best-paid-social-creative-agencies-uk' },
+    { label: 'Short-form video agencies', href: '/blog/best-short-form-video-agencies-uk' },
+    { label: 'TikTok agencies', href: '/blog/best-tiktok-agencies-uk' },
+    { label: 'Student marketing agencies', href: '/blog/best-student-marketing-agencies-uk' },
+  ]},
   { title: 'Work with us', links: [
     { label: 'Client Portal', href: 'https://www.tsvportal.co.uk/portal/login', external: true },
     { label: 'For Creators', href: 'https://www.tsvportal.co.uk/creator', external: true },
@@ -56,7 +65,7 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer" style={{ padding: '64px 28px 28px', background: PD }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div className="mkt-footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr', gap: 32, paddingBottom: 40, borderBottom: '1px solid rgba(255,253,237,0.12)' }}>
+        <div className="mkt-footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1fr', gap: 32, paddingBottom: 40, borderBottom: '1px solid rgba(255,253,237,0.12)' }}>
           <div className="mkt-footer-brand">
             <img src="/logos/tsv-logo-mark.png" alt="" style={{ width: 40, height: 40, display: 'block' }} />
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 800, color: WH, letterSpacing: '-.03em', margin: '14px 0 6px' }}>The Social Vision</div>
