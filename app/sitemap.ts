@@ -18,6 +18,7 @@ const INDUSTRY_UPDATED: Record<string, string> = {
   education: '2026-12-14',
   fintech: '2026-12-14',
   apps: '2026-12-14',
+  'consumer-brands': '2026-12-15',
   'social-media-agency-london': '2026-12-14',
 };
 

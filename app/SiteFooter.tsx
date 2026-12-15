@@ -39,6 +39,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'Fintech and finance', href: '/industries/fintech' },
     { label: 'Education brands', href: '/industries/education' },
     { label: 'Consumer apps', href: '/industries/apps' },
+    { label: 'Consumer brands', href: '/industries/consumer-brands' },
     { label: 'Street interviews', href: '/street-interviews' },
     { label: 'UGC agency', href: '/ugc-agency' },
     { label: 'Pricing', href: '/#pricing' },

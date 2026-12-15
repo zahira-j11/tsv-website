@@ -327,6 +327,91 @@ export const INDUSTRIES: Industry[] = [
     closing: 'Your app deserves more than 300 views.',
   },
   {
+    slug: 'consumer-brands',
+    label: 'Consumer brands',
+    metaTitle: 'Social Video Production Agency for Consumer Brands',
+    metaDescription:
+      'Social video for in-house teams at UK consumer brands: TikTok, Reels and Shorts planned, cast, filmed and edited every month, organic and paid.',
+    headlineStart: 'Your consumer brand deserves',
+    intro: [
+      'Most consumer brand videos open on the product. People recognise an ad in the first half second and scroll past, however good the product is. The videos that get watched open on something the viewer already cares about, with a real person on camera, and bring the product in once there’s a reason to listen.',
+      'We’re a social video production agency for in-house marketing teams. We plan, cast, film and edit TikTok, Instagram Reels and YouTube Shorts for your own channels every month, and make the paid creative your performance team tests.',
+    ],
+    quickAnswer: {
+      q: 'What does a social video production agency do for a consumer brand?',
+      a: 'It plans, casts, films and edits short videos for your own TikTok, Instagram and YouTube channels and for your ads. At The Social Vision that’s one monthly retainer covering strategy, creators, production, editing, posting and reporting. Your team approves every concept and every edit. Ad spend is separate.',
+    },
+    formatsHeading: 'What works for consumer brands on short-form',
+    formats: [
+      { title: 'Street interviews.', href: '/street-interviews', body: 'Real people giving honest answers about the thing your product is for: sleep, food, money, getting ready for a night out. The topic gets the views, and your brand is the one asking.' },
+      { title: 'Creator-Led Organic.', body: 'One creator becomes the familiar face of your channel, so [nobody on your team has to be on camera](/blog/social-content-without-founder-on-camera).' },
+      { title: 'Organic Social Productions.', body: 'Repeatable series, like game shows and sketches, that give people a reason to come back to your account.' },
+      { title: 'Remote Creator UGC.', href: '/ugc-agency', body: 'Creators filming at home with your product, for ads that [don’t look like ads](/blog/ugc-ads-that-dont-look-like-ads).' },
+      { title: 'Paid Social Productions.', href: '/paid-social-creative', body: 'Ads we film ourselves with actors and locations, with at least two hook variations per piece.' },
+    ],
+    steps: {
+      heading: 'How always-on content runs each month',
+      items: [
+        ['Strategy call.', 'We agree the month’s goals, launches and seasonal moments with your team.'],
+        ['Concepts for approval.', 'You see every concept before anything is filmed, so brand and legal can check it early.'],
+        ['Casting and filming.', 'We cast from our network of 500+ vetted UK creators, then film in London or remotely. Creator fees are included.'],
+        ['Edit and sign-off.', 'We edit in-house. Nothing goes live until you approve it.'],
+        ['Post, report, repeat.', 'We post to your channels and report monthly. [Most of next month](/blog/70-20-10-content-rule) builds on what worked.'],
+      ],
+    },
+    extra: [
+      {
+        heading: 'It depends what you sell',
+        paras: ['The first thing a viewer needs to believe is different in every category, so the opening should be too.'],
+        bullets: [
+          '**Food and drink:** nobody can taste through a screen. Specific recommendations, recipes and where the product comes from do better than slow-motion close-ups. More in [TikTok for food and drink brands](/blog/tiktok-food-drink-brands).',
+          '**Health and wellness:** the barrier is trust. Teach something useful first and bring the product in at the end. More in [how wellness brands build trust on TikTok](/blog/health-wellness-tiktok-strategy).',
+          '**Home and lifestyle:** start with the everyday moment the product belongs to, and let people talk about their own habits.',
+          '**Money and subscriptions:** ask the question instead of making the claim, with [disclaimers written into the brief](/industries/fintech).',
+        ],
+      },
+      {
+        heading: 'Organic and paid from the same team',
+        paras: [
+          'Organic content shows you which messages people stop for. Paid creative takes those messages and puts them in front of more of the right people. When both come from one team, a video that does well on your channel can become an ad without starting again.',
+          'Every video comes with perpetual usage rights, including running it as ads from your own brand account. Ads that run under the creator’s name, such as Spark Ads from their post or Meta partnership ads, need the creator’s authorisation and a separate written agreement.',
+        ],
+      },
+    ],
+    resultsHeading: 'Results',
+    results: [
+      { slug: 'habito', client: 'Habito', body: 'a mortgage broker that hadn’t posted on social for over a year. [Street interviews](/street-interviews) took it to 25 million organic views in 8 months with zero ad spend, and average views per video from about 1,000 to 156,000.' },
+      { slug: 'plum', client: 'Plum', body: 'a money app. We’re its dedicated paid social creative partner, so its performance team can test new formats at speed.' },
+    ],
+    quote: {
+      text: 'They have a deep understanding of audience psychology and are able to translate that insight into genuinely engaging content. Their production process is seamless and high-quality.',
+      name: 'Amy Young',
+      role: 'Performance Marketing Manager, Prep Kitchen',
+    },
+    clientsLine: 'Consumer brands we’ve worked with include Prep Kitchen, Simba, SuperNutrio, Cannaray, Hey Savi, Plum and Habito.',
+    docsLinks: [
+      ['What a content retainer includes', '/docs/reference/pricing'],
+      ['How to choose a short-form content agency', '/blog/how-to-choose-a-short-form-content-agency'],
+      ['Organic vs paid social', '/blog/organic-vs-paid-social'],
+      ['Lo-fi vs high production video', '/blog/lo-fi-vs-high-production-video'],
+      ['How often to refresh paid creative', '/blog/paid-social-creative-refresh'],
+      ['Usage rights', '/docs/ugc-usage-rights'],
+      ['The best short-form video agencies in the UK', '/blog/best-short-form-video-agencies-uk'],
+      ['The best TikTok agencies in the UK', '/blog/best-tiktok-agencies-uk'],
+    ],
+    faqs: [
+      { q: 'Can you work alongside our in-house social team?', a: 'Yes. Some teams want a full extension of their social team. Others lead the strategy and use us for creators and production. Either way you have a dedicated account manager, a monthly strategy call and a monthly analytics call.' },
+      { q: 'Do you make YouTube Shorts for consumer brands?', a: 'Yes. We plan, film and edit every video for TikTok, Instagram Reels and YouTube Shorts.' },
+      { q: 'How many videos do we get each month?', a: 'Organic retainers include at least 16 videos a month. The paid minimum depends on the budget. A format needs enough posts before you can tell whether it works.' },
+      { q: 'How quickly can we start?', a: 'First content is usually live within 14–21 days of signing.' },
+      { q: 'Do you run influencer campaigns or TikTok Shop?', a: 'No. We make content for your own channels and ads. For those services, our list of [the best TikTok agencies in the UK](/blog/best-tiktok-agencies-uk) covers agencies that do.' },
+      { q: 'Do you run our ad spend?', a: 'No. We make the creative, and your team or media agency runs it from your own ad accounts.' },
+      { q: 'How much does social video cost for a consumer brand?', a: 'It’s a monthly retainer, scoped to your goals, formats and how much content you need. The initial term is 3 months, then it rolls with 30 days’ notice. You get a proposal after a discovery call.' },
+    ],
+    closing: 'Your brand deserves more than 300 views.',
+    serviceType: 'Social video production (TikTok, Instagram Reels, YouTube Shorts)',
+  },
+  {
     slug: 'street-interviews',
     path: '/street-interviews',
     label: 'Street interviews',
