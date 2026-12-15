@@ -7,7 +7,7 @@ import { INDUSTRIES, industryPath } from '@/lib/industries';
 // Real change dates, not the build date: a lastmod that changes on every
 // deploy teaches Google to ignore it. Bump these when the page's content changes.
 const HOME_UPDATED = '2026-11-18';
-const UGC_AGENCY_UPDATED = '2026-11-24';
+const UGC_AGENCY_UPDATED = '2026-12-15';
 // Case and industry pages gained links on existing phrases on 18 Nov.
 const CASES_UPDATED = '2026-11-18';
 const INDUSTRIES_UPDATED = '2026-11-18';
