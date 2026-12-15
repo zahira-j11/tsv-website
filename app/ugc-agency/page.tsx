@@ -4,6 +4,8 @@ import SiteFooter from '../SiteFooter';
 import TrackedLink from '../case-studies/TrackedLink';
 import { BOOK_CALL_HREF, TESTIMONIALS } from '@/lib/caseStudies';
 import { SITE_URL } from '@/lib/blog';
+import VideoExamples from '@/components/VideoExamples';
+import { clipSchema, type ClipKey } from '@/lib/clips';
 
 const TITLE = 'UGC Agency UK | London Creators for TikTok, Instagram and YouTube';
 const DESCRIPTION =
@@ -93,17 +95,7 @@ const COMPARE = [
   ['A UGC agency like us', 'We do', 'We shortlist, you approve', 'We do, in-house', 'You approve twice'],
 ] as const;
 
-// Three Remote Creator UGC ads that already play on the homepage.
-const CLIP_BASE = 'https://res.cloudinary.com/dbjelnbfj/video/upload';
-const EXAMPLES = [
-  { id: 'v1782048333/tsv-website/prepkitchen-ugc', still: 5, seconds: 33, client: 'Prep Kitchen', title: 'Taste test', text: 'A creator tries the meals at home and reacts on camera, so the food does the selling.' },
-  { id: 'v1782048447/tsv-website/ugc-2', still: 1, seconds: 19, client: 'Prep Kitchen', title: 'Problem first', text: 'Opens on “Is this you?” and a few everyday problems, then brings in the meals.' },
-  { id: 'v1782048468/tsv-website/ugc-3', still: 5, seconds: 31, client: 'Plum', title: 'Money story', text: 'A personal money story told while cutting up fruit, with the disclaimer on screen.' },
-].map(e => ({
-  ...e,
-  src: `${CLIP_BASE}/q_auto,w_540,vc_h264/${e.id}.mp4`,
-  poster: `${CLIP_BASE}/so_${e.still},w_540,q_auto,f_jpg/${e.id}.jpg`,
-}));
+const EXAMPLES: ClipKey[] = ['prepkitchen-taste', 'prepkitchen-problem', 'plum-story'];
 
 const plum = TESTIMONIALS.find(t => t.client === 'Plum' && t.role.startsWith('Performance'));
 
@@ -126,17 +118,7 @@ const schema = [
     '@type': 'FAQPage',
     mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
-  ...EXAMPLES.map(e => ({
-    '@context': 'https://schema.org',
-    '@type': 'VideoObject',
-    name: `${e.client} UGC ad: ${e.title.toLowerCase()}`,
-    description: e.text,
-    thumbnailUrl: e.poster,
-    contentUrl: e.src,
-    uploadDate: '2026-06-21T14:25:00+01:00',
-    duration: `PT${e.seconds}S`,
-    publisher: { '@id': `${SITE_URL}/#organization` },
-  })),
+  ...clipSchema(EXAMPLES),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -172,12 +154,6 @@ export default function UgcAgencyPage() {
           .ugc-body a { color: ${P}; font-weight: 700; text-decoration: none; }
           .ugc-body a:hover { text-decoration: underline; }
           @media (max-width: 700px) { .ugc-grid { grid-template-columns: minmax(0,1fr) !important; } }
-          /* On phones the clips sit in a row you swipe, with the next one peeking in. */
-          @media (max-width: 700px) {
-            .ugc-clips { grid-template-columns: repeat(3, 70%) !important; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 6px; scroll-padding: 0 20px; scrollbar-width: none; }
-            .ugc-clips::-webkit-scrollbar { display: none; }
-            .ugc-clips > figure { scroll-snap-align: start; }
-          }
           /* On phones the comparison table stacks into one card per option. */
           @media (max-width: 700px) {
             .ugc-compare { min-width: 0 !important; }
@@ -227,19 +203,7 @@ export default function UgcAgencyPage() {
           <section style={{ marginBottom: 56 }}>
             <h2 style={h2}>UGC video examples</h2>
             <p style={body}>Three UGC ads filmed by creators in our network and edited by us.</p>
-            <div className="ugc-clips" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 14 }}>
-              {EXAMPLES.map(e => (
-                <figure key={e.id} style={{ margin: 0, background: WH, border: `1.5px solid ${BR}`, borderRadius: 18, padding: 10 }}>
-                  <video controls playsInline preload="none" poster={e.poster} src={e.src} aria-label={`${e.client} UGC ad: ${e.title.toLowerCase()}`}
-                    style={{ display: 'block', width: '100%', aspectRatio: '9 / 16', objectFit: 'cover', borderRadius: 12, background: PD }} />
-                  <figcaption style={{ padding: '12px 6px 6px' }}>
-                    <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: P }}>{e.client}</span>
-                    <span style={{ ...DISP, display: 'block', fontSize: 16, fontWeight: 800, margin: '2px 0 6px' }}>{e.title}</span>
-                    <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: MU }}>{e.text}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <VideoExamples clips={EXAMPLES} />
           </section>
 
           <section style={{ marginBottom: 56 }}>

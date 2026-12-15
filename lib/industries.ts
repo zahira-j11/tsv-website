@@ -11,6 +11,8 @@
  * render [label](href) links (FAQ schema gets the plain words).
  */
 
+import type { ClipKey } from '@/lib/clips';
+
 export type Extra = { heading: string; paras: string[]; bullets?: string[]; after?: string[] };
 
 export type Industry = {
@@ -37,6 +39,8 @@ export type Industry = {
   formatsHeading: string;
   /** `href` links a format's title to its own page (e.g. /street-interviews). */
   formats: { title: string; body: string; href?: string }[];
+  /** Optional client videos, shown after the formats. */
+  examples?: { heading: string; intro: string; clips: ClipKey[] };
   /** Optional numbered steps, shown after the formats. Each item is [bold lead, rest]. */
   steps?: { heading: string; items: [string, string][] };
   /** Optional; pages whose steps already cover the process can leave it out. */
@@ -81,6 +85,11 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Creator-led explainers.', body: "Short, plain-English answers to the questions people actually search for. This is the content that keeps getting found months after it's posted." },
       { title: 'Paid creative built to test.', href: '/paid-social-creative', body: 'Paid Social Productions and Remote Creator UGC, made in volume so your performance team can test hooks and scale what wins.' },
     ],
+    examples: {
+      heading: 'Fintech video examples',
+      intro: 'One organic street interview and two paid ads for financial brands.',
+      clips: ['habito-cities', 'plum-debate', 'plum-story'],
+    },
     steps: {
       heading: 'How a month of fintech content runs',
       items: [
@@ -349,6 +358,11 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Remote Creator UGC.', href: '/ugc-agency', body: 'Creators filming at home with your product, for ads that [don’t look like ads](/blog/ugc-ads-that-dont-look-like-ads).' },
       { title: 'Paid Social Productions.', href: '/paid-social-creative', body: 'Ads we film ourselves with actors and locations, with at least two hook variations per piece.' },
     ],
+    examples: {
+      heading: 'Social video examples',
+      intro: 'Two paid ads and one organic street interview for consumer brands.',
+      clips: ['prepkitchen-taste', 'prepkitchen-podcast', 'habito-cities'],
+    },
     steps: {
       heading: 'How always-on content runs each month',
       items: [
@@ -430,6 +444,11 @@ export const INDUSTRIES: Industry[] = [
       { title: 'The place and time.', body: '[Different parts of London give very different answers](/blog/street-interview-marketing-uk). We pick locations and times to find the people your brand wants to hear from.' },
       { title: 'Consent and the edit.', body: "Everyone gives consent on camera before they're used. We interview 20 to 25 people per shoot, so only the best answers make the final cut." },
     ],
+    examples: {
+      heading: 'Street interview examples',
+      intro: 'Three street interviews we planned, filmed and edited for clients.',
+      clips: ['habito-cities', 'unicompare-list', 'aiapply-quiz'],
+    },
     steps: {
       heading: 'How a street interview gets made',
       items: [
@@ -515,6 +534,11 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Every piece built to test.', body: 'At least two hook variations per piece, plus square versions when you need them, so one concept becomes several tests.' },
       { title: 'The next batch built from the last.', body: "We look at what's winning and make more of it: new hooks on winning concepts, new creators on winning scripts." },
     ],
+    examples: {
+      heading: 'Paid social ad examples',
+      intro: 'Three Paid Social Productions. The UGC ads are on [our UGC agency page](/ugc-agency).',
+      clips: ['plum-scripted', 'plum-debate', 'prepkitchen-podcast'],
+    },
     steps: {
       heading: 'How a paid ad gets made',
       items: [

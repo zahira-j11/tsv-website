@@ -6,6 +6,8 @@ import { RichText } from '@/components/docs/RichText';
 import { industryPath, type Industry, type Extra } from '@/lib/industries';
 import { BOOK_CALL_HREF } from '@/lib/caseStudies';
 import { SITE_URL } from '@/lib/blog';
+import VideoExamples from '@/components/VideoExamples';
+import { clipSchema } from '@/lib/clips';
 
 const BG = '#FEFDF8';
 const WH = '#FFFFFF';
@@ -51,6 +53,7 @@ function JsonLd({ ind }: { ind: Industry }) {
       '@type': 'FAQPage',
       mainEntity: [...(ind.quickAnswer ? [ind.quickAnswer] : []), ...ind.faqs].map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
     },
+    ...(ind.examples ? clipSchema(ind.examples.clips) : []),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -138,6 +141,14 @@ export default function IndustryView({ ind }: { ind: Industry }) {
               ))}
             </div>
           </section>}
+
+          {ind.examples && (
+            <section style={{ marginBottom: 56 }}>
+              <h2 style={h2}>{ind.examples.heading}</h2>
+              <p style={body}><RichText text={ind.examples.intro} /></p>
+              <VideoExamples clips={ind.examples.clips} />
+            </section>
+          )}
 
           {ind.steps && (
             <section style={{ marginBottom: 56 }}>
