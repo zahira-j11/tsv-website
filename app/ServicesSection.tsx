@@ -20,7 +20,7 @@ export type Service = {
   thumbs: (string | null)[]; desc: string; modalDesc: string; whenBest: string; bestFor: string;
 };
 
-const posterOf = (src: string) =>
+export const posterOf = (src: string) =>
   src.replace(/\.(mp4|mov|webm)(\?.*)?$/, '.jpg').replace('f_auto,', '').replace(',f_auto', '');
 
 function Portal({ children }: { children: React.ReactNode }) {

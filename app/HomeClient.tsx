@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { track, isHubSpotBooking } from '@/lib/analytics';
 import { openCookieSettings } from '@/lib/consent';
 import { CASES, TESTIMONIALS, BOOK_CALL_HREF } from '@/lib/caseStudies';
-import ServicesSection from './ServicesSection';
+import ServicesSection, { posterOf } from './ServicesSection';
 import CreatorPlatformDemo from './CreatorPlatformDemo';
 import RetryImage from './RetryImage';
 import { RichText } from '@/components/docs/RichText';
@@ -209,6 +209,9 @@ const HOF_DEFAULTS = [
   { contentType:'Street Interview',    distribution:'Organic', clientName:'Uni Compare',  clientLogoColor:'#2563EB', viewCount:'1M+',   videoSrc:'https://res.cloudinary.com/dbjelnbfj/video/upload/q_auto,f_auto/v1782048505/tsv-website/unicompare-street.mp4',   logoSrc:'/logos/unicompare.png' },
   { contentType:'Street Interview',    distribution:'Organic', clientName:'Habito',       clientLogoColor:'#FF6B6B', viewCount:'4M+',   videoSrc:'https://res.cloudinary.com/dbjelnbfj/video/upload/q_auto,f_auto/v1782048063/tsv-website/habito-street-2.mp4',     logoSrc:'/logos/habito.png' },
 ];
+
+// A small still for each default card, so the carousel shows pictures before any video loads.
+const hofPoster = (src: string) => posterOf(src).replace('/q_auto/', '/w_420,q_auto/');
 
 const SERVICES = [
   {
@@ -971,10 +974,10 @@ export default function MarketingPage() {
             {/* render cards twice for seamless loop */}
             {[...(hofCards
               ? hofCards.map((r,i) => ({ key:`a${i}`, card:{ contentType:r.contentType||'', distribution:r.distribution||'Organic', clientName:r.clientName||'', clientLogoColor:r.clientLogoColor||P, viewCount:r.viewCount||'', videoSrc:r.src||'' as string, logoSrc:undefined as string|undefined }, videoSrc:r.src||undefined, poster:r.poster }))
-              : HOF_DEFAULTS.map((card,i) => ({ key:`a${i}`, card, videoSrc:card.videoSrc, poster:undefined as string|undefined }))
+              : HOF_DEFAULTS.map((card,i) => ({ key:`a${i}`, card, videoSrc:card.videoSrc, poster:hofPoster(card.videoSrc) as string|undefined }))
             ), ...(hofCards
               ? hofCards.map((r,i) => ({ key:`b${i}`, card:{ contentType:r.contentType||'', distribution:r.distribution||'Organic', clientName:r.clientName||'', clientLogoColor:r.clientLogoColor||P, viewCount:r.viewCount||'', videoSrc:r.src||'' as string, logoSrc:undefined as string|undefined }, videoSrc:r.src||undefined, poster:r.poster }))
-              : HOF_DEFAULTS.map((card,i) => ({ key:`b${i}`, card, videoSrc:card.videoSrc, poster:undefined as string|undefined }))
+              : HOF_DEFAULTS.map((card,i) => ({ key:`b${i}`, card, videoSrc:card.videoSrc, poster:hofPoster(card.videoSrc) as string|undefined }))
             )].map(({key,card,videoSrc,poster}) => (
               <div key={key} style={{ flexShrink:0 }}>
                 <HofCard card={card} videoSrc={videoSrc} poster={poster} />
