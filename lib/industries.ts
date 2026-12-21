@@ -321,8 +321,10 @@ export const INDUSTRIES: Industry[] = [
       ['Plum case study', '/case-studies/plum'],
       ['The best short-form video agencies in the UK', '/blog/best-short-form-video-agencies-uk'],
       ['The best Gen Z marketing agencies in the UK', '/blog/best-gen-z-marketing-agencies-uk'],
+      ['The best app marketing agencies in the UK', '/blog/best-app-marketing-agencies-uk'],
     ],
     faqs: [
+      { q: 'Are you an app marketing agency?', a: 'We’re the content side of app marketing. We plan, film and edit the TikToks, Reels, Shorts and ads that bring people to your app. We don’t do app store optimisation or run the ad spend. Our list of [the best app marketing agencies in the UK](/blog/best-app-marketing-agencies-uk) covers agencies that do.' },
       { q: 'Can short-form content drive app downloads?', a: 'Yes. TALAB grew from launch to 6,000 users with organic short-form content driving most of that growth, and Uni Compare saw a significant rise in app downloads.' },
       { q: 'Should we focus on organic or paid creative?', a: '[They work best together](/blog/organic-vs-paid-social): organic builds an audience and shows which messages land, and paid scales the winners. We can do either or both.' },
       { q: 'How many ad variations do you produce?', a: 'Every paid piece comes with at least two hook variations, so your team can test from day one.' },
@@ -492,7 +494,7 @@ export const INDUSTRIES: Industry[] = [
     },
     clientsLine: "Brands we've made street interviews for include Habito, Uni Compare, TALAB and Blackbullion.",
     docsLinks: [
-      ['What is a street interview video?', '/docs/formats/street-interviews'],
+      ['What is a street interview?', '/docs/formats/street-interviews'],
       ['How to plan a street interview', '/docs/street-interview-planning'],
       ['How a street interview shoot works', '/blog/how-a-street-interview-shoot-works'],
       ['Street interview marketing: the complete guide', '/blog/street-interview-marketing-uk'],
@@ -709,6 +711,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     faqs: [
       { q: 'Are you a social media agency or a content agency?', a: 'Both. We plan, make and post short-form video for your social channels every month, so we run that part of your social media rather than handing over files.' },
+      { q: 'Are you a social-first agency?', a: 'Yes. Social-first means the idea starts with how people watch TikTok, Reels and Shorts, instead of a TV or print campaign cut down to fit. Everything we make is planned, cast and filmed for the feed, whether it’s organic or a paid ad.' },
       { q: 'How much does a social media agency in London cost?', a: 'It depends on volume, formats and whether the content is organic, paid or both. We work on a monthly retainer scoped after a discovery call, with a 3-month initial term and then 30 days’ notice. Ad spend is separate. We don’t publish a rate card.' },
       { q: 'Do you post the content for us?', a: 'Yes. Scheduling and organic posting are included in the retainer, along with monthly performance reporting.' },
       { q: 'Do you only work with London brands?', a: 'No. We’re based in London and film here, and we work with brands across the UK.' },

@@ -54,17 +54,48 @@ export const FORMATS: DocPage[] = [
     slug: 'formats/street-interviews',
     section: 'formats',
     navLabel: 'Street interviews',
-    title: 'What is a street interview video?',
-    seoTitle: 'What is a street interview video? | The Social Vision',
+    title: 'What is a street interview?',
+    seoTitle: 'What is a street interview? Types, examples and uses',
     description:
-      'A presenter asks people a question we have written, in a place chosen for that audience. We keep more answers than we use, and cut the best.',
+      'A street interview is a short video of a presenter asking members of the public a question. The main types, real examples, and why brands use them.',
     schema: 'Article',
     related: { href: '/case-studies/habito', label: 'Habito case study' },
     blocks: [
       {
         type: 'p',
-        text: 'A street interview is a presenter asking people a question, cut into a short video. We write the questions and the strategy, the presenters come from our network, and you can approve who is on camera. We talk to more people than the edit needs, then hand-pick the answers. It is one of the organic types we make, next to creator-led organic and organic social productions.',
+        text: 'A street interview is a short video of a presenter stopping members of the public and asking them a question, then cutting their answers together. In the UK it’s also called a vox pop. The format keeps working on TikTok, Reels and Shorts because the people on screen look like the viewer and the answers are real.',
       },
+      {
+        type: 'p',
+        text: 'We make [street interviews for brands](/street-interviews). We write the questions and the strategy, the presenters come from our network, and you approve who is on camera. We talk to more people than the edit needs, then hand-pick the answers. It’s one of the organic types we make, next to creator-led organic and organic social productions.',
+      },
+      { type: 'h2', id: 'two-shapes', text: 'The two shapes' },
+      {
+        type: 'ul',
+        items: [
+          '**Compilation:** lots of answers to one question, with the best up front. One video usually uses seven to ten people.',
+          '**Single answer:** one person’s answer from start to finish, for when the story is in how they think it through.',
+        ],
+      },
+      { type: 'h2', id: 'types', text: 'Common types, with examples' },
+      {
+        type: 'ul',
+        items: [
+          '**The knowledge gap:** a question that shows the gap between what people think they know and what they do. “Do you know what APR means?”',
+          '**The opinion divide:** a question people genuinely disagree on, so the comments fill up. “Should couples have separate bank accounts?”',
+          '**The reveal:** a question, an answer, then something surprising that ties back to what the brand sells. “What would you do with an extra 500 pounds a month?”',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'More on each, and how to connect them to a brand, is in the [street interview marketing guide](/blog/street-interview-marketing-uk). For ideas to borrow, see [60 street interview questions](/blog/street-interview-questions).',
+      },
+      { type: 'h2', id: 'are-they-real', text: 'Are street interviews real?' },
+      {
+        type: 'p',
+        text: 'Ours are. The people are members of the public who agreed to stop, and the answers are their own. We write the questions and choose which answers make the cut. Videos that borrow the look but are scripted from start to finish are a different format, [scripted interactions](/docs/formats/scripted-interactions).',
+      },
+      { type: 'h2', id: 'results', text: 'Results' },
       {
         type: 'p',
         text: 'Habito used street interviews to reach 25 million organic views in 8 months with zero ad spend. Uni Compare passed 1 million views in the first 8 weeks. TALAB reached 1 million views in the first 5 weeks and grew to 6,000 users. Those write-ups are on [case studies](/case-studies). Planning steps are on [how to plan a street interview](/docs/street-interview-planning). The service page is [street interviews](/street-interviews).',
@@ -73,8 +104,24 @@ export const FORMATS: DocPage[] = [
         type: 'faq',
         items: [
           {
-            q: 'What is a street interview video?',
-            a: 'A short video of a presenter asking people a question on the street. The Social Vision writes the questions, casts the presenter, and cuts the best answers.',
+            q: 'What is a street interview?',
+            a: 'A short video of a presenter asking members of the public a question, with the best answers cut together. In the UK it’s also called a vox pop.',
+          },
+          {
+            q: 'What’s the difference between a street interview and a vox pop?',
+            a: 'None in practice. “Vox pop” is the older broadcast name, and “street interview” is what brands and creators call it on social.',
+          },
+          {
+            q: 'Are street interviews staged?',
+            a: 'Ours aren’t. The people are members of the public, and their answers are their own. We write the questions and choose the best answers in the edit.',
+          },
+          {
+            q: 'How many people are in one street interview video?',
+            a: 'A compilation usually uses seven to ten answers. We speak to 20 to 25 people on a typical shoot.',
+          },
+          {
+            q: 'How long does it take to film a street interview?',
+            a: 'Usually around four hours for one shoot day, with the presenter, a videographer and someone from our team.',
           },
         ],
       },

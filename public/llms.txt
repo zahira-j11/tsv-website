@@ -46,6 +46,7 @@
 - [Quickstart](https://www.thesocialvision.co.uk/docs/quickstart): what happens from the first call to first content
 - [How we work](https://www.thesocialvision.co.uk/docs/how-we-work): the retainer, from contract to the monthly analytics call
 - [How to brief UGC creators](https://www.thesocialvision.co.uk/docs/briefing-ugc-creators): what a creator brief covers
+- [What is a street interview?](https://www.thesocialvision.co.uk/docs/formats/street-interviews): what the format is, the main types with example questions, and whether they're real
 - [UGC](https://www.thesocialvision.co.uk/docs/formats/ugc): what UGC is. We don’t run influencer marketing or influencer campaigns
 - [Usage rights](https://www.thesocialvision.co.uk/docs/ugc-usage-rights): perpetual usage rights, including ads from the brand's own account. Ads under the creator's name need a separate written agreement and creator authorisation.
 - [What the retainer includes](https://www.thesocialvision.co.uk/docs/reference/pricing): what one monthly fee covers, and what it doesn't
@@ -56,6 +57,7 @@
 
 ## Guides
 
+- [The Best App Marketing Agencies in the UK (2026)](https://www.thesocialvision.co.uk/blog/best-app-marketing-agencies-uk): 11 UK app marketing agencies by what they do: social video, app store optimisation, paid user acquisition and creators. Plus why we're number one for content.
 - [The Best Gen Z Marketing Agencies in the UK (2026)](https://www.thesocialvision.co.uk/blog/best-gen-z-marketing-agencies-uk): UK Gen Z and youth marketing agencies by style: youth culture and insight, social-first and creator, students and campus.
 - [60 Street Interview Questions That Get Real Answers](https://www.thesocialvision.co.uk/blog/street-interview-questions): 60 street interview questions that get people talking: funny, this-or-that, money, food, dating and brand questions, plus how to write your own that work.
 - [Hook Rate: What It Is, How to Calculate It and How to Improve It](https://www.thesocialvision.co.uk/blog/hook-rate): Hook rate is the share of ad impressions that watch the first three seconds. The formula for Meta and TikTok, what a good one looks like, and how to raise it.
