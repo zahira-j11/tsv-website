@@ -711,7 +711,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     faqs: [
       { q: 'Are you a social media agency or a content agency?', a: 'Both. We plan, make and post short-form video for your social channels every month, so we run that part of your social media rather than handing over files.' },
-      { q: 'Are you a social-first agency?', a: 'Yes. Social-first means the idea starts with how people watch TikTok, Reels and Shorts, instead of a TV or print campaign cut down to fit. Everything we make is planned, cast and filmed for the feed, whether it’s organic or a paid ad.' },
+      { q: 'Are you a social-first agency?', a: 'Yes. [Social-first](/blog/social-first-content) means the idea starts with how people watch TikTok, Reels and Shorts, instead of a TV or print campaign cut down to fit. Everything we make is planned, cast and filmed for the feed, whether it’s organic or a paid ad.' },
       { q: 'How much does a social media agency in London cost?', a: 'It depends on volume, formats and whether the content is organic, paid or both. We work on a monthly retainer scoped after a discovery call, with a 3-month initial term and then 30 days’ notice. Ad spend is separate. We don’t publish a rate card.' },
       { q: 'Do you post the content for us?', a: 'Yes. Scheduling and organic posting are included in the retainer, along with monthly performance reporting.' },
       { q: 'Do you only work with London brands?', a: 'No. We’re based in London and film here, and we work with brands across the UK.' },

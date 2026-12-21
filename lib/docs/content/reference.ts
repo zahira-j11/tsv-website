@@ -141,6 +141,7 @@ export const REFERENCE: DocPage[] = [
           ['Usage', 'Perpetual usage rights on the content we make, including ads from your own brand account. See [usage rights](/docs/ugc-usage-rights).'],
           ['Creator-handle Spark Ad / partnership ad', 'A paid ad that runs a video we made with our creators under the creator\u2019s name or handle. It needs a separate written agreement and creator authorisation. See [partnership ads](/docs/partnership-ads).'],
           ['Always-on content', 'Content published continuously on a regular schedule, rather than in bursts around campaigns. See [always-on content](/blog/always-on-content).'],
+          ['Social-first', 'Made for social platforms from the start, not cut down from another channel. See [social-first content](/blog/social-first-content).'],
           ['70/20/10', 'Mostly what is already working, some iteration, a little that is new. See the [blog post](/blog/70-20-10-content-rule).'],
         ],
       },
