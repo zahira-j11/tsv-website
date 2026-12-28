@@ -204,21 +204,6 @@ const FAQ_SCHEMA = {
   mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 
-// ─── Backend reel type ─────────────────────────────────────
-interface ReelData {
-  _id: string;
-  type: 'hall-of-fame' | 'service';
-  src: string;
-  poster?: string;
-  contentType?: string;
-  distribution?: string;
-  clientName?: string;
-  clientLogoColor?: string;
-  viewCount?: string;
-  serviceKey?: string;
-  order: number;
-}
-
 // ─── Stat counter ─────────────────────────────────────────
 function StatCounter({ target, suffix, active, fmt }: { target:number; suffix:string; active:boolean; fmt?: (v:number)=>string }) {
   // The server renders the real total, so crawlers and AI fetchers that don't
@@ -254,8 +239,7 @@ export default function MarketingPage() {
   const [email,setEmail]       = useState('');
   const [company,setCompany]   = useState('');
   const [sent,setSent]         = useState(false);
-  const [reels,setReels]       = useState<ReelData[]>([]);
-  const hofRef                 = useRef<HTMLDivElement>(null);
+
 
 
   useScrollMotion();
@@ -295,32 +279,12 @@ export default function MarketingPage() {
     return () => window.removeEventListener('hashchange', open);
   }, []);
 
-  // Fetch backend videos
-  useEffect(() => {
-    fetch('/api/reels')
-      .then(r => r.ok ? r.json() : { reels:[] })
-      .then(d => setReels(d.reels ?? []))
-      .catch(() => {});
-  }, []);
-
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', h, { passive:true });
     return () => window.removeEventListener('scroll', h);
   }, []);
 
-
-  // Derived: hall-of-fame reels (or fallback to defaults)
-  const hofReels = reels.filter(r => r.type === 'hall-of-fame');
-  const hofCards = hofReels.length > 0 ? hofReels : null;
-
-  // Service video lookup
-  const serviceVideos = (key: string) => reels.filter(r => r.type === 'service' && r.serviceKey === key).slice(0, 3);
-
-  const scrollHof = (dir: 'left' | 'right') => {
-    if (!hofRef.current) return;
-    hofRef.current.scrollBy({ left: dir === 'right' ? 460 : -460, behavior:'smooth' });
-  };
 
   const go = (id:string) => { setMenu(false); document.getElementById(id)?.scrollIntoView({ behavior:'smooth' }); };
   const bookCall = (location:string) => {
@@ -443,9 +407,7 @@ export default function MarketingPage() {
           </div>
         </div>
 
-        <HofVideos items={hofCards
-          ? hofCards.map((r,i) => ({ key:`${i}`, card:{ contentType:r.contentType||'', distribution:r.distribution||'Organic', clientName:r.clientName||'', viewCount:r.viewCount||'' }, videoSrc:r.src||undefined, poster:r.poster }))
-          : HOF_DEFAULTS.map((card,i) => ({ key:`${i}`, card, videoSrc:card.videoSrc, poster:hofPoster(card.videoSrc) }))} />
+        <HofVideos items={HOF_DEFAULTS.map((card,i) => ({ key:`${i}`, card, videoSrc:card.videoSrc, poster:hofPoster(card.videoSrc) }))} />
         <HofStats count={(i, active) => <StatCounter target={HOF_STATS[i].n} suffix={HOF_STATS[i].suffix} active={active} fmt={v => statText(v, i)} />} />
         <BookLink location="work_book" className="bl bl-light bl-row" onBook={bookCall} />
       </section>
