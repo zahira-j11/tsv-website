@@ -98,6 +98,7 @@ const ORGANIZATION = {
     'https://www.linkedin.com/company/104219836/',
     'https://www.instagram.com/thesocialvisionuk/',
     'https://www.tiktok.com/@thesocialvisionuk',
+    'https://www.youtube.com/@TheSocialVisionUK',
   ],
 };
 

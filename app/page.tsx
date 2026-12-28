@@ -18,6 +18,7 @@ const filmSchema = FILMS.map(f => ({
   thumbnailUrl: `${SITE_URL}${f.src}.jpg`,
   contentUrl: `${SITE_URL}${f.src}.mp4`,
   uploadDate: f.uploadDate,
+  sameAs: f.youtube,
   duration: `PT${f.seconds}S`,
   inLanguage: 'en-GB',
   transcript: transcript(f),

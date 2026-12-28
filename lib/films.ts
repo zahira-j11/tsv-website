@@ -16,6 +16,8 @@ export type Film = {
   description: string;
   seconds: number;
   uploadDate: string;
+  /** The same film on our YouTube channel. */
+  youtube: string;
   /** [start, end, words], in seconds. */
   lines: [number, number, string][];
 };
@@ -26,7 +28,7 @@ export const FILMS: Film[] = [
     label: 'How we make organic social videos with your brand, from the idea to the finished video',
     title: 'How The Social Vision makes organic social videos for brands',
     description: 'How The Social Vision, a London short-form content agency, makes organic social videos for brands: the ideas, scripts, creators, filming and editing, with your team approving the work.',
-    seconds: 63, uploadDate: '2026-12-28T20:43:42+00:00',
+    seconds: 63, uploadDate: '2026-12-28T20:43:42+00:00', youtube: 'https://www.youtube.com/watch?v=gPWy9uJK2fY',
     lines: [
       [0, 2.6, 'Can we post more videos this month?'],
       [2.6, 4.9, 'Everyone loves the idea.'],
@@ -59,7 +61,7 @@ export const FILMS: Film[] = [
     label: 'How we make paid social ads with your brand, from two hooks per ad to finished ads in the sizes you need',
     title: 'How The Social Vision makes paid social ads for brands',
     description: 'How The Social Vision, a London paid social creative agency, makes ads for brands to test: different hooks and angles, from creator-made UGC to high production ads, with your team approving the scripts.',
-    seconds: 69, uploadDate: '2026-12-28T20:43:42+00:00',
+    seconds: 69, uploadDate: '2026-12-28T20:43:42+00:00', youtube: 'https://www.youtube.com/watch?v=x51wuHsDRRA',
     lines: [
       [0, 3.6, 'How many different ad creatives are you testing right now?'],
       [3.6, 5.6, 'Two? Three?'],
