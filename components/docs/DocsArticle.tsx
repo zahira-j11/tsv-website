@@ -1,5 +1,5 @@
-import SiteNav from '@/app/SiteNav';
-import SiteFooter from '@/app/SiteFooter';
+import { Page } from '@/app/PageParts';
+import Faqs from '@/app/Faqs';
 import TrackedLink from '@/app/case-studies/TrackedLink';
 import { BOOK_CALL_HREF } from '@/lib/caseStudies';
 import { SITE_URL } from '@/lib/blog';
@@ -157,14 +157,7 @@ function BlockView({ block }: { block: Block }) {
       return <aside className="docs-check" role="note"><RichText text={block.text} /></aside>;
     case 'faq':
       return (
-        <div className="docs-faq">
-          {block.items.map(item => (
-            <article key={item.q} id={slugify(item.q)}>
-              <h3>{item.q}</h3>
-              <p><RichText text={item.a} /></p>
-            </article>
-          ))}
-        </div>
+        <Faqs items={block.items.map(item => ({ q: item.q, id: slugify(item.q), a: <RichText text={item.a} /> }))} />
       );
     case 'directory':
       return (
@@ -195,9 +188,8 @@ export default function DocsArticle({ doc }: { doc: DocPage }) {
   const first = docsInSection(doc.section)[0];
 
   return (
-    <div className="docs-root">
+    <Page className="docs-root">
       <JsonLd doc={doc} />
-      <SiteNav />
       <div className="docs-frame">
         <Sidebar current={doc.slug} />
         <main className="docs-main">
@@ -242,7 +234,7 @@ export default function DocsArticle({ doc }: { doc: DocPage }) {
           </nav>
           <div className="docs-end">
             <a href={doc.related.href}>{doc.related.label}</a>
-            <TrackedLink href={BOOK_CALL_HREF} location={`docs_${doc.slug || 'home'}`}>Book a call</TrackedLink>
+            <TrackedLink href={BOOK_CALL_HREF} location={`docs_${doc.slug || 'home'}`} className="pg-btn">Book a call</TrackedLink>
           </div>
         </main>
         <aside className="docs-toc" aria-label="On this page">
@@ -256,7 +248,6 @@ export default function DocsArticle({ doc }: { doc: DocPage }) {
           )}
         </aside>
       </div>
-      <SiteFooter />
-      </div>
+    </Page>
   );
 }

@@ -48,7 +48,7 @@ export default function CookieBanner() {
       </p>
       <div style={{ display: 'flex', gap: 8 }}>
         <button onClick={() => choose('denied')} style={{ ...btn, background: '#fff', color: PD, border: `1.5px solid ${BR}` }}>Reject</button>
-        <button onClick={() => choose('granted')} style={{ ...btn, background: P, color: '#fff', border: 'none' }}>Accept</button>
+        <button onClick={() => choose('granted')} style={{ ...btn, background: P, color: '#fff', border: `1.5px solid ${P}` }}>Accept</button>
       </div>
     </div>
   );
