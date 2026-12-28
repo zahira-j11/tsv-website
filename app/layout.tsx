@@ -6,6 +6,7 @@ import CookieBanner from './CookieBanner';
 import SiteAnalytics from './SiteAnalytics';
 import { CONSENT_DEFAULT_SCRIPT } from '@/lib/consent';
 import './globals.css';
+import './pages.css';
 
 const manrope = Manrope({
   subsets: ['latin'],

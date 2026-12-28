@@ -1,0 +1,84 @@
+'use client';
+// The two brand films under "How we work", with tabs to switch between
+// organic and paid. The chosen film plays silently while it is on screen and
+// hands over to the other one when it ends. The button starts it again from the
+// top with sound and the normal video controls. Phones get lighter copies.
+// Styles are .bf-* in globals.css.
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+
+const FILMS = [
+  { key: 'organic', name: 'Organic social', src: '/videos/how-we-work', label: 'How we make organic social videos with your brand, from the idea to the finished video',
+    icon: <path d="M11 21v-7.200C6.300 13.800 3 10.900 3 6V4.500h1.500c4 0 6.800 1.900 7.900 5C13.600 7 16.100 5.500 19.500 5.500H21V7c0 4.300-3 7-8 7.200V21z" /> },
+  { key: 'paid', name: 'Paid social', src: '/videos/how-we-work-paid', label: 'How we make paid social ads with your brand, from two hooks per ad to finished ads in the sizes you need',
+    icon: <path d="M19 3.500v14L12.500 14.500H11V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-5.500H6a4 4 0 0 1 0-8h6.500zM20.500 8.200a2.500 2.500 0 0 1 0 4.600z" /> },
+];
+
+export default function BrandFilm() {
+  const box = useRef<HTMLDivElement>(null);
+  const films = useRef<(HTMLVideoElement | null)[]>([]);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [on, setOn] = useState(0);
+  const [sound, setSound] = useState(false);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    obs.observe(box.current!);
+    return () => obs.disconnect();
+  }, []);
+
+  // Silent autoplay for the chosen film; the other one always rests.
+  useEffect(() => {
+    films.current.forEach((v, i) => { if (v && (i !== on || !seen)) v.pause(); });
+    if (seen && !sound && !matchMedia('(prefers-reduced-motion: reduce)').matches) films.current[on]?.play().catch(() => {});
+  }, [on, seen, sound]);
+
+  const fill = (i: number, v: HTMLVideoElement) => tabs.current[i]?.style.setProperty('--p', String(v.duration ? v.currentTime / v.duration : 0));
+
+  const start = (i: number, loud: boolean) => {
+    const v = films.current[i]!;
+    v.muted = !loud;
+    v.currentTime = 0;
+    if (loud) v.play().catch(() => {});
+  };
+  const pick = (i: number) => { if (i !== on) { start(i, sound); setOn(i); } };
+  const playWithSound = () => { start(on, true); setSound(true); };
+
+  const keys = (e: KeyboardEvent) => {
+    const to = { ArrowRight: (on + 1) % 2, ArrowLeft: (on + 1) % 2, Home: 0, End: 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(to);
+    tabs.current[to]?.focus();
+  };
+
+  return (
+    <div data-reveal>
+      <div className="bf-tabs" role="tablist" aria-label="Choose a film" onKeyDown={keys} style={{ '--on': on } as CSSProperties}>
+        {FILMS.map((f, i) => (
+          <button key={f.key} ref={el => { tabs.current[i] = el; }} type="button" role="tab" id={`bf-tab-${f.key}`} aria-controls={`bf-${f.key}`} aria-selected={i === on} tabIndex={i === on ? 0 : -1} onClick={() => pick(i)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{f.icon}</svg>{f.name}
+          </button>
+        ))}
+      </div>
+      <div className="bf" ref={box}>
+        <div className="bf-films">
+          {FILMS.map((f, i) => (
+            <div key={f.key} role="tabpanel" id={`bf-${f.key}`} aria-labelledby={`bf-tab-${f.key}`} className={i === on ? 'is-on' : undefined}>
+              <video ref={el => { films.current[i] = el; }} poster={`${f.src}.jpg`} muted controls={sound && i === on} playsInline preload="none" aria-label={f.label}
+                onTimeUpdate={e => fill(i, e.currentTarget)} onEnded={() => { if (!sound && i === on) pick(1 - i); }}>
+                <source src={`${f.src}-phone.mp4`} type="video/mp4" media="(max-width: 760px)" />
+                <source src={`${f.src}.mp4`} type="video/mp4" />
+              </video>
+            </div>
+          ))}
+        </div>
+        {!sound && (
+          <button type="button" className="bf-sound" onClick={playWithSound}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.500z" /></svg>Play with sound
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+import GithubSlugger from 'github-slugger';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -145,9 +146,10 @@ export function extractHeadings(content: string): { id: string; text: string; le
   const headings: { id: string; text: string; level: number }[] = [];
   const regex = /^(#{2,3})\s+(.+)$/gm;
   let match;
+  const slugger = new GithubSlugger(); // the same ids rehype-slug puts on the headings
   while ((match = regex.exec(content)) !== null) {
     const text = match[2].replace(/\*\*/g, '').replace(/`/g, '');
-    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const id = slugger.slug(text);
     headings.push({ id, text, level: match[1].length });
   }
   return headings;

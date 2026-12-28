@@ -1,19 +1,14 @@
+import Orbs from './Orbs';
 import CookieSettingsLink from './privacy/CookieSettingsLink';
 
 /**
- * The site footer for pages other than the homepage (blog, docs, case studies,
- * industry and service pages). It mirrors the homepage footer in
- * app/HomeClient.tsx: same columns, links and mkt-footer classes. Section
- * links point back at the homepage anchors.
- *
- * Besides navigation, it is how /about, the industry pages, the service
- * pages and the agency guide lists get linked from every page, so search engines see them as central.
- * If the homepage footer changes, change this too.
+ * The footer on every page. Section links point at the homepage anchors.
+ * Besides navigation, it is how /about, the industry pages, the service pages and
+ * the agency guide lists get linked from every page, so search engines see them as central.
  */
 
 const PD  = '#21005D';
 const WH  = '#FFFFFF';
-const YEL = '#FFD600';
 
 const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/thesocialvisionuk/',
@@ -28,7 +23,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
   { title: 'Company', links: [
     { label: 'About us', href: '/about' },
     { label: 'How it works', href: '/#how-it-works' },
-    { label: 'Case Studies', href: '/case-studies' },
+    { label: 'Case studies', href: '/case-studies' },
     { label: 'Docs', href: '/docs' },
     { label: 'Testimonials', href: '/#testimonials' },
     { label: 'Blog', href: '/blog' },
@@ -56,7 +51,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
   ]},
   { title: 'Work with us', links: [
     { label: 'Client Portal', href: 'https://www.tsvportal.co.uk/portal/login', external: true },
-    { label: 'For Creators', href: 'https://www.tsvportal.co.uk/creator', external: true },
+    { label: 'Creator Portal', href: 'https://www.tsvportal.co.uk/creator', external: true },
     { label: 'Talk to our team', href: '/#book-a-call' },
     { label: 'FAQ', href: '/#faq' },
     { label: 'Privacy policy', href: '/privacy' },
@@ -65,13 +60,17 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer" style={{ padding: '64px 28px 28px', background: PD }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+    <footer className="site-footer" style={{ position: 'relative', overflow: 'hidden', padding: '72px 28px 28px', background: PD }}>
+      <Orbs orbs={[
+        { size: 200, color: '#7C01FF', opacity: 0.15, cls: 'mkt-orb-c', top: '-20%', right: '5%' },
+        { size: 100, color: '#E820A4', opacity: 0.12, cls: 'mkt-orb-e', bottom: '-10%', left: '10%' },
+      ]} />
+      <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div className="mkt-footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1fr', gap: 32, paddingBottom: 40, borderBottom: '1px solid rgba(255,253,237,0.12)' }}>
           <div className="mkt-footer-brand">
             <img src="/logos/tsv-logo-mark.png" alt="" style={{ width: 40, height: 40, display: 'block' }} />
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 800, color: WH, letterSpacing: '-.03em', margin: '14px 0 6px' }}>The Social Vision</div>
-            <p style={{ fontSize: 13, color: 'rgba(255,253,237,0.55)', lineHeight: 1.6, maxWidth: 260, margin: 0 }}>Short-form content for brands that want to grow.</p>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h4)', fontWeight: 800, color: WH, letterSpacing: '-.03em', margin: '14px 0 6px' }}>The Social Vision</div>
+            <p style={{ fontSize: 'var(--t-small)', color: 'rgba(255,253,237,0.72)', lineHeight: 1.6, maxWidth: 260, margin: 0 }}>Short-form content for brands that want to grow.</p>
             <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
               {SOCIALS.map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="site-footer-social"
@@ -83,17 +82,17 @@ export default function SiteFooter() {
           </div>
           {COLUMNS.map(col => (
             <div key={col.title}>
-              <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: YEL, marginBottom: 16 }}>{col.title}</div>
+              <div style={{ fontSize: 'var(--t-body)', fontWeight: 700, color: WH, marginBottom: 18 }}>{col.title}</div>
               {col.links.map(l => (
                 <a key={l.label} href={l.href} className="site-footer-link" {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  style={{ display: 'block', marginBottom: 11, fontSize: 14, fontWeight: 500, color: 'rgba(255,253,237,0.7)', textDecoration: 'none', transition: 'color 150ms' }}>
+                  style={{ display: 'block', marginBottom: 11, fontSize: 'var(--t-small)', fontWeight: 500, color: 'rgba(255,253,237,0.78)', textDecoration: 'none', transition: 'color 150ms' }}>
                   {l.label}
                 </a>
               ))}
             </div>
           ))}
         </div>
-        <div style={{ paddingTop: 22, fontSize: 12, color: 'rgba(255,253,237,0.45)' }}>
+        <div style={{ paddingTop: 22, fontSize: 'var(--t-tag)', color: 'rgba(255,253,237,0.62)' }}>
           © {new Date().getFullYear()} The Social Vision Ltd · <a href="/" className="site-footer-link" style={{ color: 'inherit' }}>London-based short-form content agency</a> ·{' '}
           <a href="/social-media-agency-london" className="site-footer-link" style={{ color: 'inherit' }}>London social media agency</a> ·{' '}
           <CookieSettingsLink label="Cookie settings" style={{ color: 'inherit' }} /> ·{' '}
