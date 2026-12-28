@@ -539,8 +539,7 @@ export const INDUSTRIES: Industry[] = [
       { title: 'Paid Social Productions.', body: 'Higher-production ads built for paid: scripted scenarios, story-led concepts and game-show formats, with strong hooks, clear messaging and polished visuals.' },
       { title: 'Remote Creator UGC.', body: 'Creators from our network film from their own space, so you get new faces and new angles without organising a shoot.' },
       { title: 'YouTube Ads.', body: 'Widescreen ads planned and filmed for YouTube, rather than cropped from a vertical video: sketches, couple vlogs and talking heads, with your product shown on screen.' },
-      { title: 'Every piece built to test.', body: 'At least two hook variations per piece, plus square versions when you need them, so one concept becomes several tests.' },
-      { title: 'The next batch built from the last.', body: "We look at what's winning and make more of it: new hooks on winning concepts, new creators on winning scripts." },
+      { title: 'Every piece built to test.', body: 'At least two hook variations per piece. Then we make more of what’s winning: new hooks on winning concepts, new creators on winning scripts.' },
     ],
     examples: {
       heading: 'Paid social ad examples',
