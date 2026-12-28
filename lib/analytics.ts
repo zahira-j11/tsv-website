@@ -5,6 +5,8 @@
  *   cta_click       { location }  — any button that leads towards a call
  *   calendar_open   { location }  — the discovery calendar is shown
  *   call_booked     { location }  — HubSpot confirms a discovery call
+ *   film_play       { film }      — a homepage film is played with sound
+ *   film_complete   { film }      — and watched to the end
  *
  * Mark call_booked as a key event in GA4. The audit_* events stopped when the
  * free audit was retired in Oct 2026.

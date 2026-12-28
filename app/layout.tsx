@@ -73,6 +73,7 @@ const ORGANIZATION = {
     'TikTok marketing',
     'Instagram Reels',
     'YouTube Shorts',
+    'YouTube ads',
     'Street interview content',
     'UGC and creator content',
     'Paid social ad creative',
@@ -87,6 +88,7 @@ const ORGANIZATION = {
       ['Creator-Led Organic', 'One recurring creator on your brand channels, in a series your audience recognises.', '/blog/social-content-without-founder-on-camera'],
       ['Paid Social Productions', 'Higher-production ad creative we shoot ourselves, with two hooks per asset.', '/paid-social-creative'],
       ['Remote Creator UGC', 'UGC ads filmed by creators in our UK network to our brief, and edited in-house.', '/ugc-agency'],
+      ['YouTube Ads', 'Widescreen ads planned and filmed for YouTube, from comedy sketches to talking-head explainers.', '/paid-social-creative'],
     ].map(([name, description, path]) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name, description, ...(path ? { url: `${SITE_URL}${path}` } : {}) },

@@ -246,7 +246,7 @@ export const FORMATS: DocPage[] = [
     blocks: [
       {
         type: 'p',
-        text: 'The formats on the site are [street interview content](/street-interviews), organic social productions and creator-led organic for organic, and paid social productions and remote creator UGC for paid. [Creator-led organic](/blog/social-content-without-founder-on-camera) means a recurring person on your own channels, so the audience can recognise them. Trend-led videos follow a format that is already moving, sent to a creator as a trending brief. Explainers answer a question the audience is already asking, in a voice you have approved.',
+        text: 'The formats on the site are [street interview content](/street-interviews), organic social productions and creator-led organic for organic, and paid social productions, remote creator UGC and YouTube ads for paid. [Creator-led organic](/blog/social-content-without-founder-on-camera) means a recurring person on your own channels, so the audience can recognise them. Trend-led videos follow a format that is already moving, sent to a creator as a trending brief. Explainers answer a question the audience is already asking, in a voice you have approved.',
       },
       {
         type: 'p',
@@ -255,6 +255,10 @@ export const FORMATS: DocPage[] = [
       {
         type: 'faq',
         items: [
+          {
+            q: 'Do you make YouTube ads?',
+            a: 'Yes. YouTube Ads are planned and filmed in widescreen for YouTube, rather than cropped from a vertical video. Formats include sketches, couple vlogs and talking heads, with your product shown on screen. Your team or media agency runs the ads.',
+          },
           {
             q: 'Does long-form work?',
             a: 'Short videos build brand awareness faster. Long-form takes longer to show a return, and it is not what we are set up to lead with.',

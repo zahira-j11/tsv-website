@@ -975,6 +975,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .bf-sound svg { width: 20px; height: 20px; fill: currentColor; }
 .bf-sound:hover { background: #4d01e9; }
 .bf-sound:focus-visible { outline: 3px solid #7C01FF; outline-offset: 3px; }
+.bf-words { max-width: 760px; margin: 20px auto 0; color: #fff; text-align: center; }
+.bf-words summary { display: inline-block; padding: 10px; font-size: var(--t-small); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.bf-words summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 8px; }
+.bf-words p { margin: 14px 0 0; font-size: var(--t-body); line-height: 1.65; text-align: left; }
 @media (max-width: 767px) {
   .bf { border-radius: 20px; aspect-ratio: auto; overflow: visible; background: none; text-align: center; }
   .bf-tabs { width: 100%; margin-bottom: 20px; }

@@ -49,6 +49,18 @@ const FAQS = [
     a: 'Yes. We’re based in London and work with brands across the UK. Remote creator UGC is filmed by creators in our UK network, so the brand doesn’t need to be in London.',
   },
   {
+    q: 'What does a UGC video agency do?',
+    a: 'It takes a creator video from idea to finished file: the concept, the brief, finding the creator, feedback, editing and usage rights. Ours also gives you at least two hooks on every paid piece. Your team approves the concept, the creator and the final video.',
+  },
+  {
+    q: 'What’s the difference between a UGC agency and a UGC marketing agency?',
+    a: 'Usually nothing, because the names are used for the same thing. The useful question is whether the agency also runs your ads or posts for you. We make UGC and post organic content on your channels, but your team or media agency runs the ads.',
+  },
+  {
+    q: 'Can I join as a creator?',
+    a: 'Yes, if you’re in the UK. This page is for brands, so head to our creators page at thesocialvision.co.uk/docs/for-creators, where you’ll find the application form.',
+  },
+  {
     q: 'Are you a TikTok UGC agency?',
     a: 'We make UGC for TikTok, Instagram Reels and YouTube Shorts. Paid pieces come with at least two hooks, and a square version when you need one, so the same idea can run on TikTok and Meta.',
   },
@@ -76,6 +88,15 @@ const STEPS = [
   ['The creator films.', 'Creators in our UK network film raw from their own space, to the brief we wrote. If the product needs to be on camera, you ship it to them, and they keep it.'],
   ['We edit in-house.', 'Each paid piece goes out with at least two hook variations, plus a square version when you need one.'],
   ['You approve the final video.', 'Paid videos are reviewed on Frame.io, where comments can point at the exact moment. Your team or your media agency then runs the ads.'],
+] as const;
+
+const TYPES = [
+  ['Testimonials.', 'Someone talks through why they use the product, in their own way.'],
+  ['Demos.', 'The product being used, start to finish, so nobody has to imagine it.'],
+  ['Problem and solution.', 'Opens on something your audience recognises, then brings in the product.'],
+  ['POVs.', 'A moment filmed as if the viewer is in it.'],
+  ['Stitches and reactions.', 'A creator responds to something, the way people already do on TikTok.'],
+  ['Money and life stories.', 'A personal story with the product as part of it, and your disclaimer on screen if you need one.'],
 ] as const;
 
 const COMPARE_HEAD = ['', 'Who writes the concept and brief', 'Who finds the creator', 'Who edits', 'Your team’s time'] as const;
@@ -175,6 +196,22 @@ export default function UgcAgencyPage() {
           <BookButton light location="ugc_agency_examples" />
         </div></section>
 
+        <Section title="Types of UGC video we make">
+          <ul>{TYPES.map(([lead, text]) => <li key={lead}><strong>{lead}</strong> {text}</li>)}</ul>
+          <p>
+              Because creators film in parallel, one month can cover several of these at once, and you find out which one your audience responds to.
+            </p>
+        </Section>
+
+        <Section title="UGC for TikTok, Instagram and YouTube">
+          <p>
+              UGC works when it looks like it belongs in the feed it&rsquo;s in. <strong>On TikTok,</strong> that means opening on the problem or the reaction, not the product. <strong>On Instagram and Facebook,</strong> the same video often runs as an ad, so we add a square version when you need one. <strong>On YouTube,</strong> vertical videos run as Shorts, and we film separate <a href="/paid-social-creative">widescreen YouTube ads</a> when a product needs longer to explain.
+            </p>
+          <p>
+              If your ads already look like everyone else&rsquo;s, start with <a href="/blog/ugc-ads-that-dont-look-like-ads">how to make UGC ads that don&rsquo;t look like ads</a>.
+            </p>
+        </Section>
+
         <Section title="How a UGC video gets made">
           <ol>{STEPS.map(([lead, text]) => <li key={lead}><strong>{lead}</strong> {text}</li>)}</ol>
         </Section>
@@ -198,7 +235,13 @@ export default function UgcAgencyPage() {
             </p>
           {plum && <Quote text={plum.quote} name={plum.name} role={plum.role} />}
           <p>
-              Organic examples, if you want the other half of the work, are <a href="/case-studies/habito">Habito</a> (25 million organic views in 8 months, zero ad spend), <a href="/case-studies/uni-compare">Uni Compare</a> (1 million views in the first 8 weeks) and <a href="/case-studies/talab">TALAB</a> (6,000 users, with 1 million views in the first 5 weeks). Applicaa and Blackbullion are named on the site as well.
+              Organic examples, if you want the other half of the work, are <a href="/case-studies/habito">Habito</a> (25 million organic views in 8 months, zero ad spend), <a href="/case-studies/uni-compare">Uni Compare</a> (1 million views in the first 8 weeks) and <a href="/case-studies/talab">TALAB</a> (6,000 users, with 1 million views in the first 5 weeks).
+            </p>
+        </Section>
+
+        <Section title="Who we make UGC for">
+          <p>
+              Mostly in-house marketing teams that need new videos every month and don&rsquo;t have time to manage creators: <a href="/industries/fintech">fintech and financial services</a>, <a href="/industries/apps">consumer apps</a>, <a href="/industries/education">education and student brands</a>, and <a href="/industries/consumer-brands">consumer brands</a>. For regulated brands, disclaimers go into the brief from the start, and nothing goes live until your compliance team signs off.
             </p>
         </Section>
 

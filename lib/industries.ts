@@ -530,10 +530,15 @@ export const INDUSTRIES: Industry[] = [
       'Your media buyers can launch a new test in minutes. Getting the next batch of creative usually takes weeks: briefs, finding creators, shoots, edits and rounds of feedback. So the best ideas wait, [winning ads run until they wear out](/blog/paid-social-creative-refresh), and the whole account slows down to the speed of production.',
       "We take creative production off your team's plate and keep a steady pipeline of new ads coming, so testing never has to wait.",
     ],
+    quickAnswer: {
+      q: 'What does a paid social creative agency do?',
+      a: 'A paid social creative agency makes the ads, rather than buying the media. The Social Vision is a paid social creative agency in London: we come up with the concepts, cast, film and edit ads for TikTok, Meta and YouTube every month, with at least two hooks per piece. Your team or your media agency runs the spend.',
+    },
     formatsHeading: 'What we make for paid',
     formats: [
       { title: 'Paid Social Productions.', body: 'Higher-production ads built for paid: scripted scenarios, story-led concepts and game-show formats, with strong hooks, clear messaging and polished visuals.' },
       { title: 'Remote Creator UGC.', body: 'Creators from our network film from their own space, so you get new faces and new angles without organising a shoot.' },
+      { title: 'YouTube Ads.', body: 'Widescreen ads planned and filmed for YouTube, rather than cropped from a vertical video: sketches, couple vlogs and talking heads, with your product shown on screen.' },
       { title: 'Every piece built to test.', body: 'At least two hook variations per piece, plus square versions when you need them, so one concept becomes several tests.' },
       { title: 'The next batch built from the last.', body: "We look at what's winning and make more of it: new hooks on winning concepts, new creators on winning scripts." },
     ],
@@ -567,6 +572,32 @@ export const INDUSTRIES: Industry[] = [
       after: 'A production company suits a single campaign film. A performance creative agency suits a team that tests every week and needs new ads to keep coming.',
     },
     extra: [
+      {
+        heading: 'Paid social creative testing',
+        paras: [
+          'Creative testing means running different ads to the same audience to find out what makes people stop, watch and buy. It works best when you know what changed between one ad and the next. So we start with two hooks on the same ad, and then change one thing at a time:',
+        ],
+        bullets: [
+          '**The hook:** the first line or the first shot, with the rest of the ad left alone.',
+          '**The angle:** a different reason to buy, such as saving money, saving time or trying something new.',
+          '**The format:** a debate, a scripted scene, a street interview or a UGC video.',
+          '**The person:** a new creator on a script that already works.',
+        ],
+        after: ['Your team or media agency runs the test and reads the numbers with us. More on [how we test paid creative](/docs/testing-paid-creative), [how many hooks to test](/docs/ugc-hooks) and [what a good hook rate looks like](/blog/hook-rate).'],
+      },
+      {
+        heading: 'Paid social video production, handled',
+        paras: [
+          'One team looks after the whole job, so there’s no handover between a strategist, a production company and an editor:',
+        ],
+        bullets: [
+          '**Concepts and scripts,** with references, for you to approve.',
+          '**Casting** from our network of 500+ vetted UK creators.',
+          '**Locations, props and filming** for Paid Social Productions and YouTube Ads. Remote Creator UGC is filmed by creators in their own space.',
+          '**Editing** in-house, with your disclaimers and at least two hooks.',
+          '**Vertical, square or widescreen,** depending on where the ad will run.',
+        ],
+      },
       {
         heading: 'How we decide what to make next',
         paras: [
@@ -605,6 +636,7 @@ export const INDUSTRIES: Industry[] = [
       { q: "What's the difference between Paid Social Productions and Remote Creator UGC?", a: 'Paid Social Productions are higher-production ads we plan and film, from scripted scenarios to game-show concepts. Remote Creator UGC is filmed by creators from our network in their own space, so [it feels like a recommendation from a real customer](/blog/ugc-ads-that-dont-look-like-ads).' },
       { q: 'Do you run the ads?', a: 'We focus on making the creative. Your performance team or media agency runs the campaigns, and we use the results to shape the next batch.' },
       { q: 'Are you a paid social agency?', a: "We're a paid social creative agency: we make the ads, and your team or your media agency runs the spend. If you want one agency to plan, buy and manage your paid social as well, see [the best paid social agencies in the UK](/blog/best-paid-social-creative-agencies-uk)." },
+      { q: 'Do you make YouTube ads?', a: 'Yes. We plan and film YouTube ads in widescreen, rather than cropping a vertical video. We write the hook and script, cast the actors or presenter, then direct, film and edit every ad. Your team or media agency runs the campaign.' },
       { q: 'What is a performance creative agency?', a: 'A performance creative agency makes ads built to be tested, so your performance team always has new creative to run. We plan the concepts, cast and film, edit in-house, and deliver each ad with at least two hooks. Your team or your media agency runs the spend.' },
       { q: 'What is paid social video production?', a: 'Making video ads for TikTok, Instagram and YouTube. Ours come in two shapes: Paid Social Productions, which we plan and film, and Remote Creator UGC, which creators from our UK network film in their own space.' },
       { q: 'How often should you refresh paid social creative?', a: 'Brands spending steadily on Meta and TikTok often need new ads every one to two weeks. The signal to watch is your own results: when performance drops while spend and targeting stay the same, [the creative is usually the reason](/blog/paid-social-creative-refresh).' },
