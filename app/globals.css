@@ -486,7 +486,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
    so only the nav itself takes clicks; on phones the mkt-nav rules above let
    taps through everywhere except the logo, menu button and menu. */
 .site-nav-wrap { pointer-events: none; }
-.site-nav-wrap .mkt-nav { pointer-events: auto; }
+.site-nav-wrap .mkt-nav, .site-nav-wrap .cn { pointer-events: auto; }
 @media (max-width: 768px) {
   .site-nav-wrap .mkt-nav { pointer-events: none; }
 }
