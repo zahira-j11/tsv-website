@@ -37,7 +37,8 @@ export const PageCta = ({ title, children, label = 'Book a call', location }: { 
       {children && <p>{children}</p>}
       <TrackedLink href={BOOK_CALL_HREF} location={location} className="pg-btn">{label}</TrackedLink>
     </div>
-    <Film src="/videos/booking-back-to-back.mp4" />
+    {/* only the shots with both of them in frame: the close-ups lose their heads in a box this wide */}
+    <Film src="/videos/booking-back-to-back-wide.mp4" />
   </section>
 );
 

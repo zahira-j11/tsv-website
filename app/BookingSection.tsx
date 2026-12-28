@@ -14,7 +14,7 @@ export default function BookingSection() {
       <div className="bk-in">
         <div className="bk-copy">
           {/* First 9.7s of organic-productions-1: opens and ends on the two of them back to back */}
-          <Film src="/videos/booking-back-to-back.mp4" />
+          <Film src="/videos/booking-back-to-back-wide.mp4" />
           <div>
             <h2>Want to post content like this? <span>Let&rsquo;s talk.</span></h2>
             <p>Book a discovery call and we&rsquo;ll walk you through what handing social over to us would look like for your brand.</p>
