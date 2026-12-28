@@ -13,7 +13,7 @@ const CASES_UPDATED = '2026-11-18';
 const INDUSTRIES_UPDATED = '2026-11-18';
 // Service pages whose copy changed after that.
 const INDUSTRY_UPDATED: Record<string, string> = {
-  'paid-social-creative': '2026-12-15',
+  'paid-social-creative': '2026-12-21',
   'street-interviews': '2026-12-15',
   education: '2026-12-14',
   fintech: '2026-12-15',

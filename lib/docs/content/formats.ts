@@ -6,20 +6,49 @@ export const FORMATS: DocPage[] = [
     section: 'formats',
     navLabel: 'UGC-style and remote UGC',
     title: 'What is UGC?',
-    seoTitle: 'What is UGC content? | The Social Vision',
+    seoTitle: 'What is UGC content? Meaning, types and examples',
     description:
-      'UGC here means lower-fi creator video for your own channels or ads. We make UGC and short-form content. We don\u2019t run influencer campaigns.',
+      'UGC (user-generated content) is content made by real people rather than a brand. What it means, the main types of UGC video, and UGC vs influencer marketing.',
     schema: 'Article',
     related: { href: '/ugc-agency', label: 'UGC agency UK' },
     blocks: [
       {
         type: 'p',
-        text: 'UGC, user-generated content, is the name we use for lower-fi video that is [not polished like an advert](/blog/ugc-ads-that-dont-look-like-ads). Remote creator UGC is the paid version: we write the strategy and the briefs, creators in our network film, we edit in-house, and you approve the cut. The video is for your channels or your ads.',
+        text: 'UGC stands for user-generated content: content made by real people rather than by a brand. It started with customers posting about products unprompted. For brands on TikTok, Reels and Shorts, it now usually means video made by creators in the style of a real customer: filmed on a phone, spoken straight to camera, and [not polished like an advert](/blog/ugc-ads-that-dont-look-like-ads).',
       },
-      { type: 'h2', id: 'vs-influencer', text: 'UGC and influencer marketing' },
       {
         type: 'p',
-        text: 'We make UGC and short-form content with our creators. We don\u2019t run influencer marketing or influencer campaigns. With UGC you are buying the video and the edit, made by one of our creators, for your own channels or your ads. An influencer campaign would mean a creator posting to their own audience. That is not what we do. The people on camera are real. We do not use AI presenters.',
+        text: 'We make [UGC for brands](/ugc-agency), for their own channels and their ads. We write the strategy and the briefs, creators from our network of 500+ vetted UK creators film, we edit in-house, and you approve the creator and every cut.',
+      },
+      { type: 'h2', id: 'organic-and-paid', text: 'Organic UGC and paid UGC' },
+      {
+        type: 'ul',
+        items: [
+          '**Organic UGC:** posts real customers make about you without being asked, or creator videos posted on your own channels.',
+          '**UGC ads:** creator videos made to run as ads on TikTok, Instagram, Facebook and YouTube. You pay for the video and the right to use it. In our work this is Remote Creator UGC.',
+        ],
+      },
+      { type: 'h2', id: 'types', text: 'Common types of UGC video' },
+      {
+        type: 'ul',
+        items: [
+          '**Review or testimonial:** a creator says what they thought, in their own words.',
+          '**Unboxing:** first impressions as the product comes out of the box.',
+          '**Demo or how-to:** the product being used, step by step.',
+          '**Problem and solution:** a relatable problem, then the product as the fix.',
+          '**Day in the life:** the product shown as part of a normal day.',
+          '**Talking head:** one person straight to camera with a strong first line. It’s the most common shape for UGC ads.',
+        ],
+      },
+      { type: 'h2', id: 'why', text: 'Why brands use UGC' },
+      {
+        type: 'p',
+        text: 'UGC looks like the rest of the feed, so people are less likely to scroll past it as an ad. It’s also usually quicker to make than a full production, so a team can test several creators and hooks instead of betting on one video. The first three seconds still decide whether it works: see [hook rate](/blog/hook-rate).',
+      },
+      { type: 'h2', id: 'vs-influencer', text: 'UGC vs influencer marketing' },
+      {
+        type: 'p',
+        text: 'With UGC you pay for the video and the right to use it, on your own channels or in your ads. With influencer marketing you pay for a creator to post to their own audience. We make UGC and short-form content with our creators. We don’t run influencer campaigns. The people on camera are real, and we don’t use AI presenters.',
       },
       { type: 'h2', id: 'how-it-is-made', text: 'How a remote UGC video is made' },
       {
@@ -31,16 +60,33 @@ export const FORMATS: DocPage[] = [
           'We edit, and you approve the video before it is used.',
         ],
       },
+      { type: 'h2', id: 'rights', text: 'Who owns UGC?' },
       {
         type: 'p',
-        text: 'Creator-led organic is the cousin of this on the organic side: it should feel like someone made it at home. The site lists that work as creator-led organic. Plum’s paid mix, including remote creator UGC, is the [case study](/case-studies/plum). The buyer overview is [UGC agency UK](/ugc-agency).',
+        text: 'It depends on the contract, so check before you pay. With us you get perpetual usage rights, including running the videos as ads from your own brand account. Spark Ads, whitelisting and partnership ads run under the creator’s name, so they need the creator’s authorisation. More on [UGC usage rights](/docs/ugc-usage-rights).',
+      },
+      {
+        type: 'p',
+        text: 'Creator-led organic is the cousin of this on the organic side: one creator fronts your own account. Plum’s paid mix, including Remote Creator UGC, is the [case study](/case-studies/plum). For other agencies that make UGC, see [the best UGC agencies in the UK](/blog/best-ugc-agencies-uk).',
       },
       {
         type: 'faq',
         items: [
           {
+            q: 'What does UGC stand for?',
+            a: 'User-generated content: content made by real people rather than by a brand.',
+          },
+          {
+            q: 'What is a UGC video?',
+            a: 'A short video made by a real person or creator, usually filmed on a phone and spoken straight to camera, that shows or talks about a product. Brands use them on their own channels and as ads.',
+          },
+          {
             q: 'What is a UGC agency?',
-            a: 'A UGC agency makes creator video that feels like a person rather than a brand advert. The Social Vision writes the briefs, casts from a UK network, and edits in-house.',
+            a: 'A UGC agency finds the creators, writes the briefs and delivers finished videos, so your team doesn’t manage creators itself. The Social Vision writes the briefs, casts from a network of 500+ vetted UK creators, and edits in-house.',
+          },
+          {
+            q: 'What’s the difference between UGC and influencer marketing?',
+            a: 'With UGC you pay for the video and the right to use it on your own channels or in your ads. With influencer marketing you pay for a creator to post to their own followers.',
           },
           {
             q: 'Do you do influencer marketing?',
