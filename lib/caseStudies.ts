@@ -100,7 +100,7 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
       {
         h: 'Where Habito started',
         paras: [
-          "Habito hadn't posted on social for over a year. The content it had posted before was averaging under 500 views, and viewers dropped off fast: average retention was 3.73%. Mortgages are one of the hardest categories on social. The brand can't make bold claims, and the subject feels dry to most people until they're buying.",
+          "Habito hadn't posted on social for over a year. The content it had posted before was averaging about 1,000 views per video, and viewers dropped off fast: average retention was 3.73%. Mortgages are one of the hardest categories on social. The brand can't make bold claims, and the subject feels dry to most people until they're buying.",
         ],
       },
       {
