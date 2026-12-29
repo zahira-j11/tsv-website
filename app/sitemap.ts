@@ -9,7 +9,7 @@ import { INDUSTRIES, industryPath } from '@/lib/industries';
 const HOME_UPDATED = '2026-12-28';
 const UGC_AGENCY_UPDATED = '2026-12-29';
 // Case and industry pages gained links on existing phrases on 18 Nov.
-const CASES_UPDATED = '2026-11-18';
+const CASES_UPDATED = '2026-12-29';
 const INDUSTRIES_UPDATED = '2026-11-18';
 // Service pages whose copy changed after that.
 const INDUSTRY_UPDATED: Record<string, string> = {

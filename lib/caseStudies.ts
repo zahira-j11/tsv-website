@@ -6,6 +6,8 @@
  * Only publish figures the client has seen and agreed to.
  */
 
+import type { ClipKey } from '@/lib/clips';
+
 const P    = '#7C01FF';
 const PB   = '#A200FF';
 const PD   = '#21005D';
@@ -93,7 +95,7 @@ export type CaseStudy = typeof CASES[number];
 export type CaseSection = { h: string; paras?: string[]; bullets?: string[]; steps?: string[]; after?: string[] };
 export const CASE_STORY: Record<string, { updated: string; sections: CaseSection[]; faqs: { q: string; a: string }[] }> = {
   habito: {
-    updated: '2026-11-24',
+    updated: '2026-12-29',
     sections: [
       {
         h: 'Where Habito started',
@@ -132,7 +134,7 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
     ],
   },
   plum: {
-    updated: '2026-11-24',
+    updated: '2026-12-29',
     sections: [
       {
         h: 'What Plum needed',
@@ -179,7 +181,7 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
     ],
   },
   'uni-compare': {
-    updated: '2026-12-04',
+    updated: '2026-12-29',
     sections: [
       {
         h: 'Where Uni Compare started',
@@ -215,7 +217,7 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
     ],
   },
   talab: {
-    updated: '2026-12-04',
+    updated: '2026-12-29',
     sections: [
       {
         h: 'Where TALAB started',
@@ -251,6 +253,64 @@ export const CASE_STORY: Record<string, { updated: string; sections: CaseSection
     ],
   },
 };
+
+/** Client videos and further reading for each case page. TALAB has no video on the site yet. */
+export const CASE_MORE: Record<string, { clips?: { heading: string; intro: string; keys: ClipKey[] }; links: [string, string][] }> = {
+  habito: {
+    clips: { heading: 'Watch one of the Habito videos', intro: 'A street interview from the account: one question, real people, and no claims about mortgages.', keys: ['habito-cities'] },
+    links: [
+      ['Our street interviews', '/street-interviews'],
+      ['How a street interview shoot works', '/blog/how-a-street-interview-shoot-works'],
+      ['How to grow on TikTok with no ad spend', '/blog/organic-tiktok-growth-zero-ad-spend'],
+      ['How we work with regulated brands', '/docs/regulated-brands'],
+      ['The best fintech marketing agencies in the UK', '/blog/best-fintech-social-media-agencies-uk'],
+      ['The best TikTok agencies in the UK', '/blog/best-tiktok-agencies-uk'],
+    ],
+  },
+  plum: {
+    clips: { heading: 'Watch some of the Plum ads', intro: 'Three ads, three ways in: a personal story, a scripted scene and a debate.', keys: ['plum-story', 'plum-scripted', 'plum-debate'] },
+    links: [
+      ['Our paid social creative', '/paid-social-creative'],
+      ['Our UGC', '/ugc-agency'],
+      ['How often to refresh paid creative', '/blog/paid-social-creative-refresh'],
+      ['What is a good hook rate?', '/blog/hook-rate'],
+      ['The best paid social agencies in the UK', '/blog/best-paid-social-creative-agencies-uk'],
+      ['The best fintech marketing agencies in the UK', '/blog/best-fintech-social-media-agencies-uk'],
+    ],
+  },
+  'uni-compare': {
+    clips: { heading: 'Watch one of the Uni Compare videos', intro: 'A street interview built as a guessing game, so anyone watching can play along.', keys: ['unicompare-list'] },
+    links: [
+      ['Our street interviews', '/street-interviews'],
+      ['How to market to university students', '/blog/how-to-market-to-university-students'],
+      ['Student marketing campaigns that work', '/blog/student-marketing-campaigns'],
+      ['60 street interview questions', '/blog/street-interview-questions'],
+      ['The best student and university marketing agencies in the UK', '/blog/best-student-marketing-agencies-uk'],
+      ['The best Gen Z and youth marketing agencies in the UK', '/blog/best-gen-z-marketing-agencies-uk'],
+    ],
+  },
+  talab: {
+    links: [
+      ['Our work with apps', '/industries/apps'],
+      ['How to market to university students', '/blog/how-to-market-to-university-students'],
+      ['How to grow on TikTok with no ad spend', '/blog/organic-tiktok-growth-zero-ad-spend'],
+      ['Why shares beat views', '/blog/shares-beat-views'],
+      ['The best app and mobile marketing agencies in the UK', '/blog/best-app-marketing-agencies-uk'],
+      ['The best student and university marketing agencies in the UK', '/blog/best-student-marketing-agencies-uk'],
+    ],
+  },
+};
+
+/** Every result side by side, for the case studies index. Figures match each case page. */
+export const CASE_TABLE = {
+  head: ['Client', 'What we made', 'Where they started', 'What changed'],
+  rows: [
+    ['Habito', 'Street interviews', 'No posts for over a year, and about 1,000 views per video', '156,000 views per video, and 25 million organic views in 8 months with zero ad spend'],
+    ['Uni Compare', 'Street interviews and scripted skits', 'Under 1,000 views per video', '83,000 views per video, and 1 million views in the first 8 weeks'],
+    ['TALAB', 'Street interviews', 'A brand new app with no audience', '6,000 users, and 1 million views in the first 5 weeks'],
+    ['Plum', 'Paid Social Productions and Remote Creator UGC', 'Needed more ads to test, without managing creators', 'Three times the creative output, with no creators to manage'],
+  ],
+} as const;
 
 export function getCase(slug: string): CaseStudy | undefined {
   return CASES.find(c => c.slug === slug);

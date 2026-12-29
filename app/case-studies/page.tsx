@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { BookButton, Page, PageCta } from '../PageParts';
+import { BookButton, Compare, Page, PageCta, Section } from '../PageParts';
 import { CaseCard } from '../CaseCards';
-import { CASES } from '@/lib/caseStudies';
+import { CASES, CASE_TABLE } from '@/lib/caseStudies';
 import { SITE_URL } from '@/lib/blog';
 
 const TITLE = 'Short-Form Content Case Studies | The Social Vision';
@@ -38,6 +38,7 @@ export default function CaseStudiesPage() {
           <BookButton location="case_index_top" />
         </header>
         <div className="pg-cases">{CASES.map(c => <CaseCard key={c.slug} c={c} full as="h2" />)}</div>
+        <div className="pg-text pg-even"><Section title="Every result, side by side" wide><Compare head={CASE_TABLE.head} rows={CASE_TABLE.rows} /></Section></div>
         <PageCta title="Want results like these?" label="Book a discovery call" location="case_index">
           Tell us where your social is stuck and we&rsquo;ll show you what we&rsquo;d change.
         </PageCta>

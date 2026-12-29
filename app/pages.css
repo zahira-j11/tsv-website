@@ -25,7 +25,11 @@
 /* Client videos on a dark curved band, like "Check Out Our Previous Work" */
 .pg-dark { margin: 0 calc(50% - 50vw) 96px; padding: 96px 28px; border-radius: 40px; background: #21005D; color: #fff; } .pg-dark > div { max-width: 1200px; margin: 0 auto; } .pg-dark h2 { margin-bottom: 14px; } .pg-dark p { max-width: 760px; color: rgba(255,255,255,.86); } .pg-dark p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .pg-clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; } .pg-clips figure { margin: 0; } .pg-clips video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; background: #3A1A75; } .pg-clips figcaption { padding: 20px 4px 0; font-size: var(--t-body); line-height: 1.6; color: rgba(255,255,255,.86); } .pg-clips b { display: block; font-size: var(--t-h4); font-weight: 800; letter-spacing: -.035em; color: #fff; } .pg-clips span { display: block; margin-bottom: 8px; font-size: var(--t-small); }
+/* One video on its own: picture on the left, words beside it */
+.pg-dark[data-clips='1'] .pg-clips { grid-template-columns: minmax(0, 1fr); } .pg-dark[data-clips='1'] figure { display: grid; grid-template-columns: 320px minmax(0, 420px); gap: 48px; align-items: center; }
+@media (max-width: 767px) { .pg .pg-dark[data-clips='1'] .pg-clips { overflow: visible; } .pg-dark[data-clips='1'] figure { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 /* Tables */
+.pg-even .pg-table tbody tr:last-child { background: none; } .pg-even { margin-top: 96px; }
 .pg-table, .docs-table-wrap { scrollbar-width: none; } .pg-table::-webkit-scrollbar, .docs-table-wrap::-webkit-scrollbar { display: none; }
 .pg-table { overflow-x: auto; border-radius: 30px; background: #fff; box-shadow: 0 14px 40px rgba(33,0,93,.08); } .pg-table table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: var(--t-small); line-height: 1.55; color: var(--body); } .pg-table :is(th, td) { padding: 18px 20px; text-align: left; vertical-align: top; } .pg-table th { font-weight: 700; color: #21005D; } .pg-table tbody tr { border-top: 1px solid rgba(33,0,93,.1); } .pg-table tbody tr:last-child { background: #F0E9FD; } .pg-table[data-plain] tbody tr:last-child { background: none; } .pg-table + p { margin-top: 24px; }
 /* Closing banner */

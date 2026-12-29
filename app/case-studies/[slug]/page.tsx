@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import { BookButton, Page, PageCta, Quote, Section } from '../../PageParts';
 import Faqs from '../../Faqs';
 import { CaseCard } from '../../CaseCards';
-import { CASES, CASES_PUBLISHED, CASE_SEO, CASE_STORY, getCase, testimonialsFor, type CaseStudy } from '@/lib/caseStudies';
+import VideoExamples from '@/components/VideoExamples';
+import { clipSchema } from '@/lib/clips';
+import { CASES, CASES_PUBLISHED, CASE_MORE, CASE_SEO, CASE_STORY, getCase, testimonialsFor, type CaseStudy } from '@/lib/caseStudies';
 import { SITE_URL } from '@/lib/blog';
 import { industriesFor, industryPath } from '@/lib/industries';
 import { RichText } from '@/components/docs/RichText';
@@ -60,6 +62,8 @@ function JsonLd({ c }: { c: CaseStudy }) {
       ],
     },
   ];
+  const clips = CASE_MORE[c.slug]?.clips;
+  if (clips) schema.push(...clipSchema(clips.keys));
   if (story?.faqs.length) {
     schema.push({
       '@context': 'https://schema.org',
@@ -79,6 +83,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const others = CASES.filter(o => o.slug !== c.slug);
   const industries = industriesFor(c.slug);
   const story = CASE_STORY[c.slug];
+  const more = CASE_MORE[c.slug];
   // Some stories have their own "What we made"; it joins the summary rather than repeating the heading
   const made = story?.sections.find(x => x.h === 'What we made');
   const Body = ({ sec }: { sec: NonNullable<typeof made> }) => (
@@ -116,6 +121,14 @@ export default async function CaseStudyPage({ params }: Props) {
           {made && <Body sec={made} />}
         </Section>
 
+        {more?.clips && (
+          <section className="pg-dark" data-clips={more.clips.keys.length}><div>
+            <h2>{more.clips.heading}</h2>
+            <p>{more.clips.intro}</p>
+            <VideoExamples clips={more.clips.keys} />
+          </div></section>
+        )}
+
         {story?.sections.filter(x => x !== made).map(sec => <Section key={sec.h} title={sec.h}><Body sec={sec} /></Section>)}
 
         {quotes.length > 0 && (
@@ -127,6 +140,12 @@ export default async function CaseStudyPage({ params }: Props) {
 
         {story && story.faqs.length > 0 && (
           <Section title="Quick answers"><Faqs items={story.faqs.map(f => ({ q: f.q, a: f.a }))} /></Section>
+        )}
+
+        {more && (
+          <Section title="Related reading">
+            <ul className="pg-links">{more.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+          </Section>
         )}
 
         <section>
