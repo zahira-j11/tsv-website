@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Page, PageCta } from '../../PageParts';
+import { Compare, Page, PageCta } from '../../PageParts';
 import TrackedLink from '../../case-studies/TrackedLink';
 import { BOOK_CALL_HREF } from '@/lib/caseStudies';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -13,6 +13,7 @@ import {
   getRelatedPosts,
   extractHeadings,
   extractQuickAnswers,
+  extractListItems,
   CATEGORIES,
   AUTHORS,
   SITE_URL,
@@ -97,7 +98,15 @@ function JsonLd({ post }: { post: Post }) {
     '@type': 'FAQPage',
     mainEntity: answers.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq ? [schema, breadcrumbs, faq] : [schema, breadcrumbs]) }} />;
+  const items = extractListItems(post.content);
+  const list = items.length > 0 && {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: post.title,
+    numberOfItems: items.length,
+    itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs, faq, list].filter(Boolean)) }} />;
 }
 
 export default async function PostPage({ params }: Props) {
@@ -108,6 +117,23 @@ export default async function PostPage({ params }: Props) {
   const headings = extractHeadings(post.content);
   const related = getRelatedPosts(slug, post.category, 3);
   const author = AUTHORS[post.author] ?? AUTHORS.tsv;
+
+  const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const updated = post.updatedAt && post.updatedAt !== post.publishedAt ? ` · Updated ${day(post.updatedAt)}` : '';
+
+  // Tables for posts. <AtAGlance /> sums up a list post from its own entries;
+  // <Table rows="..." /> takes one row per line, cells split by |, headings first.
+  const mdxComponents = {
+    AtAGlance: () => (
+      <div className="pg-glance">
+        <Compare head={['Agency', 'Type', 'Best for']} rows={extractListItems(post.content).map(x => [x.name, x.type, x.bestFor])} />
+      </div>
+    ),
+    Table: ({ rows }: { rows: string }) => {
+      const [head, ...body] = rows.trim().split('\n').map(r => r.split('|').map(c => c.trim()));
+      return <div className="pg-plain"><Compare head={head} rows={body} /></div>;
+    },
+  };
 
   const by = (line: string) => (
     <div className="pg-by">
@@ -127,7 +153,7 @@ export default async function PostPage({ params }: Props) {
               <span className="pg-meta"><b>{CATEGORIES[post.category].label}</b> · {post.readingTime}</span>
               <h1>{post.title}</h1>
               <p>{post.description}</p>
-              {by(new Date(post.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}
+              {by(`${day(post.publishedAt)}${updated}`)}
             </header>
 
             {post.coverImage && <div className="pg-pic"><img src={post.coverImage} alt={post.title} fetchPriority="high" /></div>}
@@ -135,6 +161,7 @@ export default async function PostPage({ params }: Props) {
             <div className="pg-prose pg-text">
               <MDXRemote
                 source={post.content}
+                components={mdxComponents}
                 options={{
                   mdxOptions: {
                     rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]],

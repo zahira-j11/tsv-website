@@ -183,3 +183,30 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.thesoci
 // the founder's on /about).
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const FOUNDER_ID = `${SITE_URL}/about#zahira`;
+
+/**
+ * The agencies in a "best agencies" list post, read from the post itself:
+ * "## 1. The Social Vision: ..." first, then each "**2. Name** ... *Best for: ...*"
+ * under its section heading. Feeds the "At a glance" table and ItemList schema,
+ * so neither can drift from the entries.
+ */
+export function extractListItems(content: string): { name: string; type: string; bestFor: string }[] {
+  const items: { name: string; type: string; bestFor: string }[] = [];
+  let section = '';
+  const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\.$/, '').trim();
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  for (const line of content.split('\n')) {
+    const h = line.match(/^## (.+)$/);
+    if (h) {
+      const first = h[1].match(/^1\. (.+?):/);
+      if (first) items.push({ name: first[1], type: 'Short-form video, organic and paid', bestFor: '' });
+      section = h[1];
+      continue;
+    }
+    const mine = line.match(/^\*\*Best for:\*\* (.+)$/);
+    if (mine && items.length === 1) { items[0].bestFor = cap(plain(mine[1])); continue; }
+    const entry = line.match(/^\*\*\d+\. (.+?)\*\*.*\*Best for: (.+?)\*/);
+    if (entry && items.length > 0) items.push({ name: entry[1].replace(/\.$/, ''), type: section, bestFor: cap(plain(entry[2])) });
+  }
+  return items.length > 2 ? items : [];
+}

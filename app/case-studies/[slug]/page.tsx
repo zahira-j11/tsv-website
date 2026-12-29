@@ -138,7 +138,7 @@ export default async function CaseStudyPage({ params }: Props) {
           We&rsquo;re a <a href="/social-media-agency-london">London-based short-form content agency</a>. Tell us where your social is stuck and we&rsquo;ll show you what we&rsquo;d change.
         </PageCta>
         {industries.length > 0 && (
-          <p className="pg-after">{industries.map(i => <a key={i.slug} href={industryPath(i)}>More on our work in {i.label.toLowerCase()}</a>)}</p>
+          <p className="pg-after">{industries.map(i => <a key={i.slug} href={industryPath(i)}>{i.label.endsWith('agency') ? `More on our work as a ${i.label}` : `More on our work in ${i.label.toLowerCase()}`}</a>)}</p>
         )}
       </main>
     </Page>

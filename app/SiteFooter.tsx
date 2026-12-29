@@ -39,6 +39,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'Consumer brands', href: '/industries/consumer-brands' },
     { label: 'Street interviews', href: '/street-interviews' },
     { label: 'UGC agency', href: '/ugc-agency' },
+    { label: 'TikTok agency', href: '/tiktok-agency' },
     { label: 'Pricing', href: '/#pricing' },
   ]},
   { title: 'Agency guides', links: [
@@ -50,6 +51,8 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'TikTok agencies', href: '/blog/best-tiktok-agencies-uk' },
     { label: 'Student marketing agencies', href: '/blog/best-student-marketing-agencies-uk' },
     { label: 'App marketing agencies', href: '/blog/best-app-marketing-agencies-uk' },
+    { label: 'Content agencies in London', href: '/blog/best-content-agencies-london' },
+    { label: 'Financial services agencies', href: '/blog/best-financial-services-marketing-agencies-uk' },
   ]},
   { title: 'Work with us', links: [
     { label: 'Client Portal', href: 'https://www.tsvportal.co.uk/portal/login', external: true },

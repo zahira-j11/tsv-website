@@ -65,6 +65,7 @@ const HERO: Record<string, ClipKey> = {
   apps: 'plum-debate',
   'consumer-brands': 'prepkitchen-problem',
   'paid-social-creative': 'plum-story',
+  'tiktok-agency': 'aiapply-quiz',
 };
 
 const ExtraSection = ({ x }: { x: Extra }) => (

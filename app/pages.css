@@ -72,3 +72,8 @@ html:has(.pg) { scroll-padding-top: 100px; }
 @media (prefers-reduced-motion: no-preference) { .fq { interpolate-size: allow-keywords; } .fq details::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; } .fq details[open]::details-content { height: auto; } }
 @media (max-width: 899px) { .fq[data-columns='2'] { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767px) { .fq details, .fq summary { border-radius: 22px; } .fq summary { padding: 16px 14px 16px 20px; gap: 14px; } .fq h3 { font-size: var(--t-body); } .fq i { width: 36px; height: 36px; } .fq details > div { padding: 0 20px 22px; } }
+/* list posts tint our row, which is the first */
+/* tables written into posts: no row is ours, so none is tinted */
+.pg-prose :is(.pg-glance, .pg-plain) .pg-table tbody tr:last-child { background: none; } .pg-prose .pg-glance .pg-table tbody tr:first-child { background: #F0E9FD; }
+/* on phones a 21-row card list is a very long scroll, so drop the type and the labels */
+@media (max-width: 767px) { .pg-prose .pg-glance td:nth-child(2) { display: none; } .pg-prose .pg-glance td[data-label]::before { display: none; } .pg-prose .pg-glance tr { padding: 8px 0; } .pg-prose .pg-glance :is(th, td) { padding: 2px 20px; } }
