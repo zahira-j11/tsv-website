@@ -27,13 +27,20 @@ export default function BrandFilm() {
     return () => obs.disconnect();
   }, []);
 
-  // Silent autoplay for the chosen film; the other one always rests.
+  const fill = (i: number, v: HTMLVideoElement) => tabs.current[i]?.style.setProperty('--p', String(v.duration ? v.currentTime / v.duration : 0));
+  // load() is what brings the poster back; rewinding would show a blank first frame.
+  const rest = (i: number, v: HTMLVideoElement) => { if (v.currentTime > 0) { v.load(); fill(i, v); } };
+
+  // Silent autoplay for the chosen film; the other one always rests. A resting
+  // film goes back to its first-scene picture, unless someone was listening to it.
   useEffect(() => {
-    films.current.forEach((v, i) => { if (v && (i !== on || !seen)) v.pause(); });
+    films.current.forEach((v, i) => {
+      if (!v || (i === on && seen)) return;
+      v.pause();
+      if (i !== on || !sound) rest(i, v);
+    });
     if (seen && !sound && !matchMedia('(prefers-reduced-motion: reduce)').matches) films.current[on]?.play().catch(() => {});
   }, [on, seen, sound]);
-
-  const fill = (i: number, v: HTMLVideoElement) => tabs.current[i]?.style.setProperty('--p', String(v.duration ? v.currentTime / v.duration : 0));
 
   const start = (i: number, loud: boolean) => {
     const v = films.current[i]!;
@@ -68,7 +75,7 @@ export default function BrandFilm() {
           {FILMS.map((f, i) => (
             <div key={f.key} role="tabpanel" id={`bf-${f.key}`} aria-labelledby={`bf-tab-${f.key}`} className={i === on ? 'is-on' : undefined}>
               <video ref={el => { films.current[i] = el; }} poster={`${f.src}.jpg`} muted controls={sound && i === on} playsInline preload="none" aria-label={f.label}
-                onTimeUpdate={e => fill(i, e.currentTarget)} onEnded={() => { if (i !== on) return; if (sound) track('film_complete', { film: f.key }); else pick(1 - i); }}>
+                onTimeUpdate={e => fill(i, e.currentTarget)} onEnded={() => { if (i !== on) return; if (sound) { track('film_complete', { film: f.key }); rest(i, films.current[i]!); } else pick(1 - i); }}>
                 <source src={`${f.src}-phone.mp4`} type="video/mp4" media="(max-width: 760px)" />
                 <source src={`${f.src}.mp4`} type="video/mp4" />
                 <track kind="captions" src={`${f.src}.vtt`} srcLang="en-GB" label="English" />
