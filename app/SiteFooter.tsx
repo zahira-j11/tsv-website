@@ -49,6 +49,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'Paid social agencies', href: '/blog/best-paid-social-creative-agencies-uk' },
     { label: 'Short-form video agencies', href: '/blog/best-short-form-video-agencies-uk' },
     { label: 'TikTok agencies', href: '/blog/best-tiktok-agencies-uk' },
+    { label: 'Street interview agencies', href: '/blog/best-street-interview-agencies-uk' },
     { label: 'Student marketing agencies', href: '/blog/best-student-marketing-agencies-uk' },
     { label: 'Gen Z marketing agencies', href: '/blog/best-gen-z-marketing-agencies-uk' },
     { label: 'App marketing agencies', href: '/blog/best-app-marketing-agencies-uk' },
