@@ -13,14 +13,16 @@ const CASES_UPDATED = '2026-12-29';
 const INDUSTRIES_UPDATED = '2026-11-18';
 // Service pages whose copy changed after that.
 const INDUSTRY_UPDATED: Record<string, string> = {
-  'paid-social-creative': '2026-12-29',
-  'street-interviews': '2026-12-15',
+  'paid-social-creative': '2027-01-02',
+  'street-interviews': '2027-01-02',
   education: '2026-12-29',
   fintech: '2026-12-29',
   apps: '2026-12-29',
   'consumer-brands': '2026-12-29',
   'social-media-agency-london': '2026-12-29',
   'tiktok-agency': '2026-12-29',
+  'organic-social-agency': '2027-01-02',
+  'short-form-video-agency': '2027-01-02',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -40,6 +40,8 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     { label: 'Street interviews', href: '/street-interviews' },
     { label: 'UGC agency', href: '/ugc-agency' },
     { label: 'TikTok agency', href: '/tiktok-agency' },
+    { label: 'Organic social agency', href: '/organic-social-agency' },
+    { label: 'Short-form video agency', href: '/short-form-video-agency' },
     { label: 'Pricing', href: '/#pricing' },
   ]},
   { title: 'Agency guides', links: [
